@@ -1,23 +1,11 @@
 [
   {
-    "home": "Brighton & Hove Albion",
-    "away": "Newcastle United",
-    "home_crest": "https://crests.football-data.org/397.png",
-    "away_crest": "https://crests.football-data.org/67.png",
-    "comp": "Premier League",
-    "score": "0-1",
-    "kickoff": "14:05",
-    "faz_pred": "2-1",
-    "bill_pred": "2-0",
-    "lenn_pred": "3-0"
-  },
-  {
     "home": "Crystal Palace",
     "away": "Hull City",
     "home_crest": "https://crests.football-data.org/354.png",
     "away_crest": "https://crests.football-data.org/322.png",
     "comp": "Premier League",
-    "score": "1-3",
+    "score": "2-3",
     "kickoff": "14:05",
     "faz_pred": "1-0",
     "bill_pred": "1-1",
