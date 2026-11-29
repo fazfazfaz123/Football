@@ -1,17 +1,5 @@
 [
   {
-    "home": "Everton",
-    "away": "Liverpool",
-    "home_crest": "https://crests.football-data.org/62.png",
-    "away_crest": "https://crests.football-data.org/7118.png",
-    "comp": "Premier League",
-    "score": "1-1",
-    "kickoff": "12:00",
-    "faz_pred": "1-3",
-    "bill_pred": "1-3",
-    "lenn_pred": "1-2"
-  },
-  {
     "home": "Brighton & Hove Albion",
     "away": "Newcastle United",
     "home_crest": "https://crests.football-data.org/397.png",
