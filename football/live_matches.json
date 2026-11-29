@@ -1,17 +1,5 @@
 [
   {
-    "home": "Fulham",
-    "away": "AFC Bournemouth",
-    "home_crest": "https://crests.football-data.org/63.png",
-    "away_crest": "https://crests.football-data.org/bournemouth.png",
-    "comp": "Premier League",
-    "score": "1-2",
-    "kickoff": "14:05",
-    "faz_pred": "0-0",
-    "bill_pred": "1-2",
-    "lenn_pred": "1-1"
-  },
-  {
     "home": "Arsenal",
     "away": "Manchester City",
     "home_crest": "https://crests.football-data.org/57.png",
