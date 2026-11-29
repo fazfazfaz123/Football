@@ -508,10 +508,9 @@
 
                 if (window.DEA_OUTLINES && window.DEA_OUTLINES.features) {
                     deaLayer = L.geoJSON(window.DEA_OUTLINES, {
-                        style: { color: "#002D62", weight: 3, opacity: 1, fillOpacity: 0 },
+                        style: { color: "#ffffff", weight: 1.5, opacity: 1, fillOpacity: 0 },
                         interactive: false
-                    }).addTo(map);
-                    deaLayer.bringToFront();
+                    });
                 }
 
                 function showCouncilWards(name) {
@@ -539,7 +538,7 @@
                             });
                         }
                     }).addTo(map);
-                    if (deaLayer) deaLayer.bringToFront();
+                    if (deaLayer) { deaLayer.addTo(map); deaLayer.bringToFront(); }
                     document.getElementById("view-wards").classList.add("active");
                     document.getElementById("view-councils").classList.remove("active");
                     map.fitBounds(one.getBounds(), { padding: [30, 30] });
@@ -556,13 +555,13 @@
                     document.getElementById("view-councils").classList.toggle("active", mode === "councils");
                     if (mode === "councils" && councilLayer) {
                         map.removeLayer(geoLayer);
+                        if (deaLayer && map.hasLayer(deaLayer)) map.removeLayer(deaLayer);
                         councilLayer.addTo(map);
-                        if (deaLayer) deaLayer.bringToFront();
                         if (!keepZoom) map.fitBounds(councilLayer.getBounds(), { padding: [20, 20] });
                     } else {
                         if (councilLayer) map.removeLayer(councilLayer);
                         geoLayer.addTo(map);
-                        if (deaLayer) deaLayer.bringToFront();
+                        if (deaLayer) { deaLayer.addTo(map); deaLayer.bringToFront(); }
                         if (!keepZoom) map.fitBounds(geoLayer.getBounds(), { padding: [20, 20] });
                     }
                 }
@@ -580,4 +579,4 @@
     </script>
 </body>
 </html>
-<!-- deployed 2026-11-29T15:53:25Z -->
+<!-- deployed 2026-11-29T15:54:56Z -->
