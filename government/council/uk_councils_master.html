@@ -571,6 +571,7 @@
                 document.getElementById("view-wards").addEventListener("click", () => setView("wards", true));
                 document.getElementById("view-councils").addEventListener("click", () => setView("councils", true));
                 setView(councilLayer ? "councils" : "wards");
+                map.setZoom(map.getZoom() + 1);
             }
 
             loadingOverlay.style.display = "none";
@@ -579,4 +580,4 @@
     </script>
 </body>
 </html>
-<!-- deployed 2026-11-30T13:35:29Z -->
+<!-- deployed 2026-11-30T13:41:02Z -->
