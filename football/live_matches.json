@@ -10,17 +10,5 @@
     "faz_pred": "1-0",
     "bill_pred": "2-0",
     "lenn_pred": "1-1"
-  },
-  {
-    "home": "Oxford United",
-    "away": "Sheffield Wednesday",
-    "home_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
-    "away_crest": "https://assets.footylogos.com/logos/sheffield-wednesday/sheffield-wednesday-logo-footylogos.svg",
-    "comp": "EFL League One",
-    "score": "2-1",
-    "kickoff": "19:45",
-    "faz_pred": "1-1",
-    "bill_pred": "2-0",
-    "lenn_pred": "1-1"
   }
 ]
