@@ -111,13 +111,41 @@
                 select.appendChild(opt);
             }
 
-            const seasons = Object.keys(layers);
+            // Extra view: all centres of gravity, labelled by year
+            const cogLayer = L.layerGroup();
+            for (const [season, teams] of Object.entries(DATA.seasons)) {
+                const pts = [];
+                for (const entry of teams) {
+                    if (entry.location) pts.push(entry.location);
+                }
+                if (!pts.length) continue;
+                const lat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+                const lon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+                const year = season.slice(0, 4);
+                L.marker([lat, lon], {
+                    icon: L.divIcon({
+                        className: "",
+                        html: `<div style="background:#E4003B;color:white;font-size:11px;font-weight:600;padding:2px 5px;border-radius:10px;white-space:nowrap;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.35)">${year}</div>`,
+                        iconSize: [48, 22],
+                        iconAnchor: [24, 11]
+                    })
+                }).bindTooltip(`${season} centre of gravity`, { sticky: true }).addTo(cogLayer);
+            }
+            const COG_KEY = "All centres of gravity";
+            layers[COG_KEY] = cogLayer;
+            const cogOpt = document.createElement("option");
+            cogOpt.value = COG_KEY;
+            cogOpt.textContent = COG_KEY;
+            select.appendChild(cogOpt);
+
+            const seasons = Object.keys(DATA.seasons);   // actual seasons only (for animation)
+            const allKeys = Object.keys(layers);
             const latest = seasons[seasons.length - 1];
             select.value = latest;
             layers[latest].addTo(map);
 
             select.addEventListener("change", () => {
-                for (const s of seasons) map.removeLayer(layers[s]);
+                for (const s of allKeys) map.removeLayer(layers[s]);
                 layers[select.value].addTo(map);
             });
 
