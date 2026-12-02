@@ -1,57 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <style>
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: Outfit, sans-serif;
-            margin: 0;
-            padding: 40px;
-            text-align: left;
-        }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            margin: 15px 0;
-        }
-        a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.5rem;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        li.heading {
-            margin-top: 22px;
-            font-size: 1.5rem;
-            letter-spacing: 0.08em;
-            color: #8b8b9a;
-        }
-        li.sub { margin-left: 18px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(20, 20, 28, 0.72);
+      --card-hover: rgba(28, 28, 40, 0.88);
+      --text: #f0f0f5;
+      --muted: #c8c8d4;
+      --accent: #6e6eff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #000;
+      color: var(--text);
+      font-family: 'Outfit', system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.75) 100%);
+      z-index: -1;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    h1 {
+      font-weight: 500;
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 1.1rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      background: rgba(10, 10, 15, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    section h2 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      padding-left: 0.25rem;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    a.card {
+      display: block;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 400;
+      transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s;
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px);
+    }
+    a.card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.15);
+    }
+    @media (max-width: 520px) {
+      .content { padding: 2rem 1rem 4rem; }
+      h1 { font-size: 1.9rem; }
+      main { padding: 1.5rem 1rem; }
+      .links { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <!-- Background video — replace src with your optimized file (e.g. bg.mp4) -->
+  <video class="video-bg" autoplay muted loop playsinline poster="">
+    <source src="bg.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
 
-    <ul>
-        <li><a href="football/football.html">football</a></li>
-        <li class="heading">finance</li>
-        <li class="sub"><a href="finance/api_macro_dashboard.html">macro</a></li>
-        <li class="sub"><a href="finance/country_charts.html">country charts</a></li>
-        <li><a href="government/pms/uk-pm-longevity.html">uk prime ministers</a></li>
-        <li><a href="premierleague/premier_league_stats.html">premier league managers</a></li>
-        <li><a href="premierleague/location/pl_stadiums_by_year.html">premier league stadiums</a></li>
-        <li><a href="premierleague/premiership_duration_stats.html">prime ministers vs premier league managers</a></li>
-        <li><a href="government/mps/uk_elections_map.html">uk mps</a></li>
-        <li><a href="government/council/uk_councils_master.html">uk councils</a></li>
-        <li><a href="films/films.html">films</a></li>
-    </ul>
+  <div class="content">
+    <header>
+      <h1>Home</h1>
+      <p class="subtitle">Data, charts & notes</p>
+    </header>
 
+    <main>
+      <section>
+        <h2>Football</h2>
+        <div class="links">
+          <a class="card" href="football/football.html">Football</a>
+          <a class="card" href="premierleague/premier_league_stats.html">Premier League managers</a>
+          <a class="card" href="premierleague/location/pl_stadiums_by_year.html">Premier League stadiums</a>
+          <a class="card" href="premierleague/premiership_duration_stats.html">PMs vs PL managers</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Finance</h2>
+        <div class="links">
+          <a class="card" href="finance/api_macro_dashboard.html">Macro</a>
+          <a class="card" href="finance/country_charts.html">Country charts</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Government</h2>
+        <div class="links">
+          <a class="card" href="government/pms/uk-pm-longevity.html">UK prime ministers</a>
+          <a class="card" href="government/mps/uk_elections_map.html">UK MPs</a>
+          <a class="card" href="government/council/uk_councils_master.html">UK councils</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Films</h2>
+        <div class="links">
+          <a class="card" href="films/films.html">Films</a>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
