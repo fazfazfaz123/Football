@@ -99,8 +99,8 @@
   </style>
 </head>
 <body>
-  <!-- Background video — replace src with your optimized file (e.g. bg.mp4) -->
-  <video class="video-bg" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="">
+  <!-- Background video -->
+  <video id="bgVideo" class="video-bg" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
     <source src="bg.mp4" type="video/mp4">
   </video>
   <div class="overlay"></div>
@@ -110,7 +110,7 @@
       <section>
         <h2>Football</h2>
         <div class="links">
-          <a class="card" href="football/football.html">Predictions</a>
+          <a class="card" href="football/football.html">Football</a>
           <a class="card" href="premierleague/premier_league_stats.html">Premier League managers</a>
           <a class="card" href="premierleague/location/pl_stadiums_by_year.html">Premier League stadiums</a>
           <a class="card" href="premierleague/premiership_duration_stats.html">PMs vs PL managers</a>
@@ -144,21 +144,47 @@
   </div>
 
   <script>
-    // Force play on mobile (iOS/Android autoplay quirks)
-    document.addEventListener('DOMContentLoaded', () => {
-      const video = document.querySelector('.video-bg');
-      if (video) {
-        video.muted = true;
-        video.playsInline = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay blocked — show poster or solid background (already set)
-            console.log('Autoplay blocked, using fallback');
+    // Robust mobile autoplay handling
+    (function () {
+      const video = document.getElementById('bgVideo');
+      if (!video) return;
+
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+
+      function tryPlay() {
+        const p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(function () {
+            // Autoplay blocked — keep poster visible
           });
         }
       }
-    });
+
+      // Try immediately
+      if (document.readyState === 'complete') {
+        tryPlay();
+      } else {
+        window.addEventListener('load', tryPlay);
+        document.addEventListener('DOMContentLoaded', tryPlay);
+      }
+
+      // Retry on first user interaction (iOS often requires this)
+      const unlock = function () {
+        tryPlay();
+        document.removeEventListener('touchstart', unlock);
+        document.removeEventListener('click', unlock);
+      };
+      document.addEventListener('touchstart', unlock, { once: true, passive: true });
+      document.addEventListener('click', unlock, { once: true });
+
+      // Extra iOS fix: re-trigger after a short delay
+      setTimeout(tryPlay, 300);
+      setTimeout(tryPlay, 1000);
+    })();
   </script>
 </body>
 </html>
