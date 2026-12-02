@@ -111,8 +111,9 @@
                 select.appendChild(opt);
             }
 
-            // Extra view: all centres of gravity, labelled by year
+            // Extra view: all centres of gravity, labelled by year, with movement arrows
             const cogLayer = L.layerGroup();
+            const cogPoints = [];   // {season, year, lat, lon}
             for (const [season, teams] of Object.entries(DATA.seasons)) {
                 const pts = [];
                 for (const entry of teams) {
@@ -122,6 +123,7 @@
                 const lat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
                 const lon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
                 const year = season.slice(0, 4);
+                cogPoints.push({ season, year, lat, lon });
                 L.marker([lat, lon], {
                     icon: L.divIcon({
                         className: "",
@@ -131,6 +133,44 @@
                     })
                 }).bindTooltip(`${season} centre of gravity`, { sticky: true }).addTo(cogLayer);
             }
+
+            // Arrows between sequential years
+            function bearing(lat1, lon1, lat2, lon2) {
+                const toRad = d => d * Math.PI / 180;
+                const toDeg = r => r * 180 / Math.PI;
+                const φ1 = toRad(lat1), φ2 = toRad(lat2);
+                const Δλ = toRad(lon2 - lon1);
+                const y = Math.sin(Δλ) * Math.cos(φ2);
+                const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+                return (toDeg(Math.atan2(y, x)) + 360) % 360;
+            }
+
+            for (let i = 0; i < cogPoints.length - 1; i++) {
+                const a = cogPoints[i];
+                const b = cogPoints[i + 1];
+                // line
+                L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
+                    color: "#37003c",
+                    weight: 2,
+                    opacity: 0.7,
+                    dashArray: "6 4"
+                }).addTo(cogLayer);
+                // arrow near the target
+                const ang = bearing(a.lat, a.lon, b.lat, b.lon);
+                const t = 0.85;  // place arrow 85% of the way to the next point
+                const midLat = a.lat + (b.lat - a.lat) * t;
+                const midLon = a.lon + (b.lon - a.lon) * t;
+                L.marker([midLat, midLon], {
+                    icon: L.divIcon({
+                        className: "",
+                        html: `<div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:14px solid #37003c;transform:rotate(${ang}deg);transform-origin:center;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"></div>`,
+                        iconSize: [14, 14],
+                        iconAnchor: [7, 7]
+                    }),
+                    interactive: false
+                }).addTo(cogLayer);
+            }
+
             const COG_KEY = "All centres of gravity";
             layers[COG_KEY] = cogLayer;
             const cogOpt = document.createElement("option");
