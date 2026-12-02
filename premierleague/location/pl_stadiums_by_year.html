@@ -42,6 +42,10 @@
             background: var(--surface); border: none; border-radius: 8px;
             padding: 8px 10px; box-shadow: var(--shadow); font-size: 13px;
         }
+        .cog-tooltip {
+            max-width: 260px; white-space: normal; line-height: 1.35;
+        }
+        .cog-tooltip em { font-style: normal; font-weight: 600; color: var(--header-bg); }
     </style>
 </head>
 <body>
@@ -113,17 +117,38 @@
 
             // Extra view: all centres of gravity, labelled by year, with movement arrows
             const cogLayer = L.layerGroup();
-            const cogPoints = [];   // {season, year, lat, lon}
-            for (const [season, teams] of Object.entries(DATA.seasons)) {
+            const cogPoints = [];   // {season, year, lat, lon, left, joined}
+            const seasonNames = Object.keys(DATA.seasons);
+            for (let idx = 0; idx < seasonNames.length; idx++) {
+                const season = seasonNames[idx];
+                const teams = DATA.seasons[season];
                 const pts = [];
+                const currentTeams = new Set();
                 for (const entry of teams) {
                     if (entry.location) pts.push(entry.location);
+                    currentTeams.add(entry.team);
                 }
                 if (!pts.length) continue;
                 const lat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
                 const lon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
                 const year = season.slice(0, 4);
-                cogPoints.push({ season, year, lat, lon });
+
+                let left = [];
+                let joined = [];
+                if (idx > 0) {
+                    const prevTeams = new Set(DATA.seasons[seasonNames[idx - 1]].map(e => e.team));
+                    left = [...prevTeams].filter(t => !currentTeams.has(t)).sort();
+                    joined = [...currentTeams].filter(t => !prevTeams.has(t)).sort();
+                }
+
+                cogPoints.push({ season, year, lat, lon, left, joined });
+
+                const leftHtml = left.length ? left.map(t => `− ${t}`).join("<br>") : "—";
+                const joinedHtml = joined.length ? joined.map(t => `+ ${t}`).join("<br>") : "—";
+                const tip = idx === 0
+                    ? `<strong>${season}</strong><br>Inaugural season`
+                    : `<strong>${season}</strong><br><em>Left:</em><br>${leftHtml}<br><em>Joined:</em><br>${joinedHtml}`;
+
                 L.marker([lat, lon], {
                     icon: L.divIcon({
                         className: "",
@@ -131,7 +156,7 @@
                         iconSize: [48, 22],
                         iconAnchor: [24, 11]
                     })
-                }).bindTooltip(`${season} centre of gravity`, { sticky: true }).addTo(cogLayer);
+                }).bindTooltip(tip, { sticky: true, className: "cog-tooltip" }).addTo(cogLayer);
             }
 
             // Arrows between sequential years
