@@ -217,7 +217,7 @@
                 layers[select.value].addTo(map);
                 if (select.value === COG_KEY && cogPoints.length) {
                     const b = L.latLngBounds(cogPoints.map(p => [p.lat, p.lon]));
-                    map.fitBounds(b, { padding: [40, 40], maxZoom: 9 });
+                    map.fitBounds(b, { padding: [30, 30], maxZoom: 11 });
                 } else {
                     // restore tight England view
                     const englandBounds = L.latLngBounds([50.0, -5.5], [55.6, 1.7]);
