@@ -208,9 +208,13 @@
 
             const seasons = Object.keys(DATA.seasons);   // actual seasons only (for animation)
             const allKeys = Object.keys(layers);
-            const latest = seasons[seasons.length - 1];
-            select.value = latest;
-            layers[latest].addTo(map);
+            // Default view: All centres of gravity
+            select.value = COG_KEY;
+            layers[COG_KEY].addTo(map);
+            if (cogPoints.length) {
+                const b = L.latLngBounds(cogPoints.map(p => [p.lat, p.lon]));
+                map.fitBounds(b, { padding: [30, 30], maxZoom: 11 });
+            }
 
             select.addEventListener("change", () => {
                 for (const s of allKeys) map.removeLayer(layers[s]);
