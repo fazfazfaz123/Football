@@ -1,5 +1,17 @@
 [
   {
+    "home": "AFC Bournemouth",
+    "away": "Brighton & Hove Albion",
+    "home_crest": "https://crests.football-data.org/bournemouth.png",
+    "away_crest": "https://crests.football-data.org/397.png",
+    "comp": "Premier League",
+    "score": "0-0",
+    "kickoff": "20:15",
+    "faz_pred": "0-1",
+    "bill_pred": "1-1",
+    "lenn_pred": "2-2"
+  },
+  {
     "home": "Aston Villa",
     "away": "Everton",
     "home_crest": "https://crests.football-data.org/58.png",
@@ -9,6 +21,18 @@
     "kickoff": "20:15",
     "faz_pred": "0-1",
     "bill_pred": "1-1",
+    "lenn_pred": "0-1"
+  },
+  {
+    "home": "Brentford",
+    "away": "Arsenal",
+    "home_crest": "https://crests.football-data.org/402.png",
+    "away_crest": "https://crests.football-data.org/57.png",
+    "comp": "Premier League",
+    "score": "0-1",
+    "kickoff": "20:15",
+    "faz_pred": "1-2",
+    "bill_pred": "0-1",
     "lenn_pred": "0-1"
   },
   {
