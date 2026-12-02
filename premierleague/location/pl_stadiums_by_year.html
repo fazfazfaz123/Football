@@ -156,10 +156,10 @@
                     })
                 }).bindTooltip(tip, { sticky: true, className: "cog-tooltip", permanent: false });
                 marker.addTo(cogLayer);
-                cogPoints.push({ season, year, lat, lon, left, joined, marker });
+                cogPoints.push({ season, year, lat, lon, left, joined, marker, arrowLine: null, arrowHead: null });
             }
 
-            // Arrows between sequential years
+            // Arrows between sequential years (stored so animation can reveal them)
             function bearing(lat1, lon1, lat2, lon2) {
                 const toRad = d => d * Math.PI / 180;
                 const toDeg = r => r * 180 / Math.PI;
@@ -173,19 +173,17 @@
             for (let i = 0; i < cogPoints.length - 1; i++) {
                 const a = cogPoints[i];
                 const b = cogPoints[i + 1];
-                // line
-                L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
+                const line = L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
                     color: "#37003c",
                     weight: 2,
                     opacity: 0.7,
                     dashArray: "6 4"
-                }).addTo(cogLayer);
-                // arrow near the target
+                });
                 const ang = bearing(a.lat, a.lon, b.lat, b.lon);
-                const t = 0.85;  // place arrow 85% of the way to the next point
+                const t = 0.85;
                 const midLat = a.lat + (b.lat - a.lat) * t;
                 const midLon = a.lon + (b.lon - a.lon) * t;
-                L.marker([midLat, midLon], {
+                const head = L.marker([midLat, midLon], {
                     icon: L.divIcon({
                         className: "",
                         html: `<div style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:14px solid #37003c;transform:rotate(${ang}deg);transform-origin:center;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"></div>`,
@@ -193,7 +191,12 @@
                         iconAnchor: [7, 7]
                     }),
                     interactive: false
-                }).addTo(cogLayer);
+                });
+                // attach the arrow that points TO b (from a)
+                b.arrowLine = line;
+                b.arrowHead = head;
+                line.addTo(cogLayer);
+                head.addTo(cogLayer);
             }
 
             const COG_KEY = "All centres of gravity";
@@ -212,6 +215,15 @@
             select.addEventListener("change", () => {
                 for (const s of allKeys) map.removeLayer(layers[s]);
                 layers[select.value].addTo(map);
+                if (select.value === COG_KEY && cogPoints.length) {
+                    const b = L.latLngBounds(cogPoints.map(p => [p.lat, p.lon]));
+                    map.fitBounds(b, { padding: [40, 40], maxZoom: 9 });
+                } else {
+                    // restore tight England view
+                    const englandBounds = L.latLngBounds([50.0, -5.5], [55.6, 1.7]);
+                    map.fitBounds(englandBounds, { padding: [10, 10] });
+                    map.setZoom(map.getZoom() + 1);
+                }
             });
 
             // Animate button: cycle through seasons every 2s with fade
@@ -250,18 +262,28 @@
                 animBtn.classList.add("active");
 
                 if (select.value === COG_KEY) {
-                    // Special animation: cycle through CoG points, open tooltip for 2s each
+                    // Special animation: start blank, reveal each year + arrow, open tooltip
+                    cogLayer.clearLayers();
                     animIndex = 0;
                     const runCog = () => {
                         if (animIndex >= cogPoints.length) {
                             stopAnim();
+                            // restore full view
+                            cogPoints.forEach(p => {
+                                if (!cogLayer.hasLayer(p.marker)) p.marker.addTo(cogLayer);
+                                if (p.arrowLine && !cogLayer.hasLayer(p.arrowLine)) p.arrowLine.addTo(cogLayer);
+                                if (p.arrowHead && !cogLayer.hasLayer(p.arrowHead)) p.arrowHead.addTo(cogLayer);
+                            });
                             return;
                         }
-                        // close previous tooltip
                         if (animIndex > 0) {
                             cogPoints[animIndex - 1].marker.closeTooltip();
                         }
                         const pt = cogPoints[animIndex];
+                        // reveal the arrow that points to this year (if any)
+                        if (pt.arrowLine) pt.arrowLine.addTo(cogLayer);
+                        if (pt.arrowHead) pt.arrowHead.addTo(cogLayer);
+                        pt.marker.addTo(cogLayer);
                         pt.marker.openTooltip();
                         animIndex++;
                         animTimer = setTimeout(runCog, 2000);
@@ -290,6 +312,14 @@
                 animBtn.classList.remove("active");
                 // close any open CoG tooltip
                 cogPoints.forEach(p => p.marker.closeTooltip());
+                // if we stopped mid-CoG animation, restore the full layer
+                if (select.value === COG_KEY) {
+                    cogPoints.forEach(p => {
+                        if (!cogLayer.hasLayer(p.marker)) p.marker.addTo(cogLayer);
+                        if (p.arrowLine && !cogLayer.hasLayer(p.arrowLine)) p.arrowLine.addTo(cogLayer);
+                        if (p.arrowHead && !cogLayer.hasLayer(p.arrowHead)) p.arrowHead.addTo(cogLayer);
+                    });
+                }
             }
 
             animBtn.addEventListener("click", () => {
