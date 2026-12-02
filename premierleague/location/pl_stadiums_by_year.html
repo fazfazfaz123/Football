@@ -117,7 +117,7 @@
 
             // Extra view: all centres of gravity, labelled by year, with movement arrows
             const cogLayer = L.layerGroup();
-            const cogPoints = [];   // {season, year, lat, lon, left, joined}
+            const cogPoints = [];   // {season, year, lat, lon, left, joined, marker}
             const seasonNames = Object.keys(DATA.seasons);
             for (let idx = 0; idx < seasonNames.length; idx++) {
                 const season = seasonNames[idx];
@@ -141,22 +141,22 @@
                     joined = [...currentTeams].filter(t => !prevTeams.has(t)).sort();
                 }
 
-                cogPoints.push({ season, year, lat, lon, left, joined });
-
                 const leftHtml = left.length ? left.map(t => `− ${t}`).join("<br>") : "—";
                 const joinedHtml = joined.length ? joined.map(t => `+ ${t}`).join("<br>") : "—";
                 const tip = idx === 0
                     ? `<strong>${season}</strong><br>Inaugural season`
                     : `<strong>${season}</strong><br><em>Left:</em><br>${leftHtml}<br><em>Joined:</em><br>${joinedHtml}`;
 
-                L.marker([lat, lon], {
+                const marker = L.marker([lat, lon], {
                     icon: L.divIcon({
                         className: "",
                         html: `<div style="background:#E4003B;color:white;font-size:11px;font-weight:600;padding:2px 5px;border-radius:10px;white-space:nowrap;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.35)">${year}</div>`,
                         iconSize: [48, 22],
                         iconAnchor: [24, 11]
                     })
-                }).bindTooltip(tip, { sticky: true, className: "cog-tooltip" }).addTo(cogLayer);
+                }).bindTooltip(tip, { sticky: true, className: "cog-tooltip", permanent: false });
+                marker.addTo(cogLayer);
+                cogPoints.push({ season, year, lat, lon, left, joined, marker });
             }
 
             // Arrows between sequential years
@@ -248,17 +248,39 @@
                 if (animTimer) return;
                 animBtn.textContent = "Stop";
                 animBtn.classList.add("active");
-                animIndex = 0;
-                const run = () => {
-                    if (animIndex >= seasons.length) {
-                        stopAnim();
-                        return;
-                    }
-                    fadeSwitch(seasons[animIndex]);
-                    animIndex++;
-                    animTimer = setTimeout(run, 2000);
-                };
-                run();
+
+                if (select.value === COG_KEY) {
+                    // Special animation: cycle through CoG points, open tooltip for 2s each
+                    animIndex = 0;
+                    const runCog = () => {
+                        if (animIndex >= cogPoints.length) {
+                            stopAnim();
+                            return;
+                        }
+                        // close previous tooltip
+                        if (animIndex > 0) {
+                            cogPoints[animIndex - 1].marker.closeTooltip();
+                        }
+                        const pt = cogPoints[animIndex];
+                        pt.marker.openTooltip();
+                        animIndex++;
+                        animTimer = setTimeout(runCog, 2000);
+                    };
+                    runCog();
+                } else {
+                    // Normal season cycle
+                    animIndex = 0;
+                    const run = () => {
+                        if (animIndex >= seasons.length) {
+                            stopAnim();
+                            return;
+                        }
+                        fadeSwitch(seasons[animIndex]);
+                        animIndex++;
+                        animTimer = setTimeout(run, 2000);
+                    };
+                    run();
+                }
             }
 
             function stopAnim() {
@@ -266,6 +288,8 @@
                 animTimer = null;
                 animBtn.textContent = "Animate";
                 animBtn.classList.remove("active");
+                // close any open CoG tooltip
+                cogPoints.forEach(p => p.marker.closeTooltip());
             }
 
             animBtn.addEventListener("click", () => {
