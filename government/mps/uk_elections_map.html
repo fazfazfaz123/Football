@@ -137,12 +137,16 @@ function showMpPanel(p){
     const photo = mp.photo ? `<img class="photo" src="${escapeHtml(mp.photo)}" alt="">` : "";
     const lines = [];
     if(mp.party) lines.push(`<div><span class="party-dot" style="background:${c}"></span>${escapeHtml(mp.party)}</div>`);
-    if(mp.memberSince) lines.push(`<div>Member since ${escapeHtml(mp.memberSince)}</div>`);
+    if(mp.memberSince) lines.push(`<div>MP since ${escapeHtml(mp.memberSince)}</div>`);
     if(mp.result) lines.push(`<div>2024: ${escapeHtml(mp.result)}${mp.majority?" (maj "+Number(mp.majority).toLocaleString()+")":""}</div>`);
     if(mp.email) lines.push(`<div><a href="mailto:${escapeHtml(mp.email)}">${escapeHtml(mp.email)}</a></div>`);
     if(mp.phone) lines.push(`<div>${escapeHtml(mp.phone)}</div>`);
     if(mp.website) lines.push(`<div><a href="${escapeHtml(mp.website)}" target="_blank" rel="noopener">Website</a></div>`);
-    const syn = (mp.synopsis||"").replace(/<[^>]+>/g,"");
+    const syn = (mp.synopsis||"")
+        .replace(/<[^>]+>/g,"")
+        .replace(/,?\s*and has been an MP continually since\s+/gi, ". MP since ")
+        .replace(/\s+/g," ")
+        .trim();
     body.innerHTML = `${photo}<h3>${escapeHtml(mp.name)}</h3><div class="constituency">${escapeHtml(p.name)}</div><div class="meta">${lines.join("")}</div>${syn?`<div class="synopsis">${escapeHtml(syn)}</div>`:""}`;
     panel.classList.add("open");
 }
