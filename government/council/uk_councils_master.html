@@ -181,6 +181,29 @@
             background: var(--header-bg);
             color: #fff;
         }
+        #council-select {
+            position: absolute;
+            top: 16px;
+            left: 230px;
+            z-index: 1500;
+            background: var(--surface);
+            border: none;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            max-width: 280px;
+            cursor: pointer;
+        }
+        @media (max-width: 720px) {
+            #council-select {
+                left: 16px;
+                top: 60px;
+                max-width: calc(100% - 32px);
+            }
+        }
     </style>
 </head>
 <body>
@@ -191,6 +214,9 @@
                 <button type="button" id="view-wards">Wards</button>
                 <button type="button" id="view-councils" class="active">Councils</button>
             </div>
+            <select id="council-select" aria-label="Select a council">
+                <option value="">Select a council…</option>
+            </select>
             <aside id="council-panel">
                 <header>
                     <h2 id="council-panel-title">Council</h2>
@@ -545,6 +571,31 @@
                     showCouncil(name);
                     map._singleCouncil = one;
                 }
+                function populateCouncilSelect() {
+                    const sel = document.getElementById("council-select");
+                    const names = new Set();
+                    for (const f of combinedFeatures) {
+                        const n = f.properties?.councilName;
+                        if (n) names.add(n);
+                    }
+                    if (window.COUNCIL_OUTLINES && window.COUNCIL_OUTLINES.features) {
+                        for (const f of window.COUNCIL_OUTLINES.features) {
+                            const n = f.properties?.councilName;
+                            if (n) names.add(n);
+                        }
+                    }
+                    const sorted = [...names].sort((a, b) => a.localeCompare(b, "en"));
+                    for (const name of sorted) {
+                        const opt = document.createElement("option");
+                        opt.value = name;
+                        opt.textContent = name;
+                        sel.appendChild(opt);
+                    }
+                    sel.addEventListener("change", () => {
+                        const name = sel.value;
+                        if (name) showCouncilWards(name);
+                    });
+                }
                 function setView(mode, keepZoom) {
                     document.getElementById("council-panel").classList.remove("open");
                     if (map._singleCouncil) {
@@ -569,7 +620,11 @@
                     if (map._singleCouncil) setView("councils", true);
                 });
                 document.getElementById("view-wards").addEventListener("click", () => setView("wards", true));
-                document.getElementById("view-councils").addEventListener("click", () => setView("councils", true));
+                document.getElementById("view-councils").addEventListener("click", () => {
+                    document.getElementById("council-select").value = "";
+                    setView("councils", true);
+                });
+                populateCouncilSelect();
                 setView(councilLayer ? "councils" : "wards");
                 map.setZoom(map.getZoom() + 1);
             }
@@ -580,4 +635,4 @@
     </script>
 </body>
 </html>
-<!-- deployed 2026-12-05T15:47:05Z -->
+<!-- deployed 2026-12-05T16:13:46Z -->
