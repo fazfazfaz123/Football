@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "home": "Chelsea",
+    "away": "Liverpool",
+    "home_crest": "https://crests.football-data.org/61.png",
+    "away_crest": "https://crests.football-data.org/7118.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "12:30",
+    "faz_pred": "2-1",
+    "bill_pred": "1-1",
+    "lenn_pred": "1-2"
+  },
+  {
+    "home": "AFC Bournemouth",
+    "away": "Hull City",
+    "home_crest": "https://crests.football-data.org/bournemouth.png",
+    "away_crest": "https://crests.football-data.org/322.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-0",
+    "bill_pred": "2-1",
+    "lenn_pred": "2-1"
+  },
+  {
+    "home": "Aston Villa",
+    "away": "Crystal Palace",
+    "home_crest": "https://crests.football-data.org/58.png",
+    "away_crest": "https://crests.football-data.org/354.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-0",
+    "bill_pred": "2-0",
+    "lenn_pred": "2-0"
+  },
+  {
+    "home": "Leeds United",
+    "away": "Ipswich Town",
+    "home_crest": "https://crests.football-data.org/341.png",
+    "away_crest": "https://crests.football-data.org/349.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-0",
+    "bill_pred": "1-0",
+    "lenn_pred": "2-0"
+  },
+  {
+    "home": "Manchester United",
+    "away": "Coventry City",
+    "home_crest": "https://crests.football-data.org/66.png",
+    "away_crest": "https://crests.football-data.org/1076.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-1",
+    "bill_pred": "2-1",
+    "lenn_pred": "2-1"
+  },
+  {
+    "home": "Nottingham Forest",
+    "away": "Brighton & Hove Albion",
+    "home_crest": "https://crests.football-data.org/351.png",
+    "away_crest": "https://crests.football-data.org/397.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "17:30",
+    "faz_pred": "0-1",
+    "bill_pred": "0-1",
+    "lenn_pred": "1-2"
+  },
+  {
+    "home": "Brentford",
+    "away": "Manchester City",
+    "home_crest": "https://crests.football-data.org/402.png",
+    "away_crest": "https://crests.football-data.org/65.png",
+    "comp": "Premier League",
+    "score": "\u2013",
+    "kickoff": "20:00",
+    "faz_pred": "1-2",
+    "bill_pred": "1-1",
+    "lenn_pred": "0-2"
+  },
+  {
+    "home": "Wolverhampton Wanderers",
+    "away": "Southampton",
+    "home_crest": "https://crests.football-data.org/76.png",
+    "away_crest": "https://crests.football-data.org/340.png",
+    "comp": "Championship",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-0",
+    "bill_pred": "1-2",
+    "lenn_pred": "2-1"
+  },
+  {
+    "home": "Peterborough United",
+    "away": "Oxford United",
+    "home_crest": "https://assets.footylogos.com/logos/peterborough-united/peterborough-united-logo-footylogos.svg",
+    "away_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
+    "comp": "EFL League One",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "1-2",
+    "bill_pred": "1-1",
+    "lenn_pred": "0-1"
+  }
+]
