@@ -1,17 +1,5 @@
 [
   {
-    "home": "Everton",
-    "away": "Fulham",
-    "home_crest": "https://crests.football-data.org/62.png",
-    "away_crest": "https://crests.football-data.org/63.png",
-    "comp": "Premier League",
-    "score": "2-2",
-    "kickoff": "14:00",
-    "faz_pred": "2-1",
-    "bill_pred": "1-1",
-    "lenn_pred": "1-1"
-  },
-  {
     "home": "Newcastle United",
     "away": "Sunderland",
     "home_crest": "https://crests.football-data.org/67.png",
