@@ -58,5 +58,17 @@
     "faz_pred": "1-1",
     "bill_pred": "1-1",
     "lenn_pred": "2-1"
+  },
+  {
+    "home": "Oxford United",
+    "away": "Brentford U21",
+    "home_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
+    "away_crest": "",
+    "comp": "EFL Trophy",
+    "score": "\u2013",
+    "kickoff": "7pm",
+    "faz_pred": "2-1",
+    "bill_pred": "2-0",
+    "lenn_pred": "1-0"
   }
 ]
