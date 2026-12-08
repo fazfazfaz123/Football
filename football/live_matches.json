@@ -1,17 +1,5 @@
 [
   {
-    "home": "Millwall",
-    "away": "Sheffield United",
-    "home_crest": "https://crests.football-data.org/384.png",
-    "away_crest": "https://crests.football-data.org/356.png",
-    "comp": "Championship",
-    "score": "2-2",
-    "kickoff": "19:45",
-    "faz_pred": "0-1",
-    "bill_pred": "0-1",
-    "lenn_pred": "1-1"
-  },
-  {
     "home": "Aston Villa",
     "away": "Paris Saint-Germain",
     "home_crest": "https://crests.football-data.org/58.png",
