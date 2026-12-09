@@ -10,17 +10,5 @@
     "faz_pred": "2-2",
     "bill_pred": "1-1",
     "lenn_pred": "1-1"
-  },
-  {
-    "home": "Liverpool",
-    "away": "FC Porto",
-    "home_crest": "https://crests.football-data.org/7118.png",
-    "away_crest": "https://crests.football-data.org/503.png",
-    "comp": "UEFA Champions League",
-    "score": "1-2",
-    "kickoff": "20:00",
-    "faz_pred": "1-0",
-    "bill_pred": "2-1",
-    "lenn_pred": "2-1"
   }
 ]
