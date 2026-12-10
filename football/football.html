@@ -494,7 +494,7 @@ body.terrace-theme .container {
 body.terrace-theme header {
   display: block;
   margin: 0 0 28px;
-  padding: 28px 20px 22px;
+  padding: 16px 18px;
   background: var(--terrace-ink);
   color: #f3f6ee;
   border-radius: 0 0 28px 0;
@@ -502,42 +502,18 @@ body.terrace-theme header {
   position: relative;
   overflow: hidden;
 }
-body.terrace-theme header::before {
-  content: "TERRACE";
-  position: absolute;
-  right: -4px;
-  top: 8px;
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(3rem, 14vw, 6.5rem);
-  letter-spacing: -0.04em;
-  line-height: 0.85;
-  color: rgba(243, 246, 238, 0.07);
-  pointer-events: none;
-  user-select: none;
-}
 body.terrace-theme header h1 {
   position: relative;
   font-family: "Syne", sans-serif;
-  font-size: clamp(1.65rem, 6.5vw, 2.6rem);
+  font-size: clamp(1.25rem, 4.8vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  max-width: 16ch;
+  max-width: none;
+  white-space: nowrap;
   background: none;
   -webkit-text-fill-color: #f3f6ee;
   color: #f3f6ee;
-}
-body.terrace-theme header h1::after {
-  content: "Matchday board · three plotters";
-  display: block;
-  margin-top: 10px;
-  font-family: "Fraunces", serif;
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: rgba(243, 246, 238, 0.72);
-  -webkit-text-fill-color: rgba(243, 246, 238, 0.72);
 }
 body.terrace-theme .leaderboard {
   gap: 12px;
@@ -688,11 +664,14 @@ body.terrace-theme .theme-switcher {
 @media (max-width: 720px) {
   body.terrace-theme .container { padding: 12px 10px 56px; }
   body.terrace-theme header {
-    padding: 22px 14px 18px;
+    padding: 14px 14px;
     border-radius: 0 0 20px 0;
     box-shadow: 5px 5px 0 rgba(27, 122, 74, 0.3);
   }
-  body.terrace-theme header h1 { max-width: none; }
+  body.terrace-theme header h1 {
+    max-width: none;
+    white-space: nowrap;
+  }
   body.terrace-theme .card .score { font-size: 2.15rem; }
   body.terrace-theme .panel { padding: 14px 12px; }
   body.terrace-theme .global-season-controls .btn {
