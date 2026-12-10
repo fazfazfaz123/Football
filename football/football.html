@@ -129,18 +129,25 @@ header .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
 .card.faz .rank { background: var(--faz-dim); color: var(--faz); }
 .card.bill .rank { background: var(--bill-dim); color: var(--bill); }
 .card.lenn .rank { background: var(--lenn-dim); color: var(--lenn); }
-.card .name { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
-.card .season-stars {
+.card .name-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
   align-items: center;
-  min-height: 14px;
-  margin: 0 0 6px;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+  padding-right: 52px; /* keep clear of the rank badge */
+}
+.card .name { font-size: 1rem; font-weight: 600; margin-bottom: 0; line-height: 1.2; }
+.card .season-stars {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-items: center;
+  margin: 0;
 }
 .card .season-star {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   display: block;
   flex: 0 0 auto;
 }
