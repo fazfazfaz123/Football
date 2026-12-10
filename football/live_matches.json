@@ -34,17 +34,5 @@
     "faz_pred": "2-2",
     "bill_pred": "1-1",
     "lenn_pred": "2-1"
-  },
-  {
-    "home": "Heart of Midlothian",
-    "away": "Borac Banja Luka",
-    "home_crest": "https://assets.footylogos.com/logos/heart-of-midlothian/heart-of-midlothian-logo-footylogos.svg",
-    "away_crest": "https://www.footylogos.com/dls/logo/rgba-v1/fk-borac-banja-luka.png",
-    "comp": "UEFA Conference League",
-    "score": "0-0",
-    "kickoff": "20:00",
-    "faz_pred": "",
-    "bill_pred": "1-1",
-    "lenn_pred": "1-1"
   }
 ]
