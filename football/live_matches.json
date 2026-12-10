@@ -5,7 +5,7 @@
     "home_crest": "https://crests.football-data.org/98.png",
     "away_crest": "https://crests.football-data.org/71.png",
     "comp": "UEFA Europa League",
-    "score": "0-0",
+    "score": "1-0",
     "kickoff": "20:00",
     "faz_pred": "2-1",
     "bill_pred": "2-0",
@@ -31,7 +31,7 @@
     "comp": "UEFA Conference League",
     "score": "0-0",
     "kickoff": "20:00",
-    "faz_pred": "",
+    "faz_pred": "1-0",
     "bill_pred": "1-1",
     "lenn_pred": "1-1"
   },
@@ -42,7 +42,7 @@
     "away_crest": "https://crests.football-data.org/354.png",
     "comp": "UEFA Europa League",
     "score": "\u2013",
-    "kickoff": "16:45",
+    "kickoff": "17:45",
     "faz_pred": "1-2",
     "bill_pred": "0-1",
     "lenn_pred": "0-1"
@@ -54,7 +54,7 @@
     "away_crest": "https://assets.footylogos.com/logos/celtic/celtic-logo-footylogos.svg",
     "comp": "UEFA Europa League",
     "score": "\u2013",
-    "kickoff": "16:45",
+    "kickoff": "17:45",
     "faz_pred": "1-2",
     "bill_pred": "1-1",
     "lenn_pred": "1-1"
@@ -66,7 +66,7 @@
     "away_crest": "https://www.footylogos.com/dls/logo/rgba-v1/viktoria-plzen.png",
     "comp": "UEFA Europa League",
     "score": "\u2013",
-    "kickoff": "19:00",
+    "kickoff": "20:00",
     "faz_pred": "2-0",
     "bill_pred": "1-0",
     "lenn_pred": "2-0"
