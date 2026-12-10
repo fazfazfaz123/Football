@@ -948,8 +948,8 @@ function seasonHasData(season) {
   return false;
 }
 
-// Season bar shows 2020/21 onward; older seasons stay in the payload for All time.
-const MIN_VISIBLE_SEASON = "2020/21";
+// Season bar + stars share config.MIN_DASHBOARD_SEASON; older seasons stay for All time.
+const MIN_VISIBLE_SEASON = "$min_dashboard_season";
 const ALL_TIME_LABEL = "All time";
 let currentRaceChart = CHARTS_BY_SEASON[CURRENT_SEASON] || CHART;
 
