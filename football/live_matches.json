@@ -9,7 +9,7 @@
     "kickoff": "17:45",
     "faz_pred": "1-2",
     "bill_pred": "0-1",
-    "lenn_pred": ""
+    "lenn_pred": "0-1"
   },
   {
     "home": "AC Milan",
@@ -21,7 +21,7 @@
     "kickoff": "20:00",
     "faz_pred": "2-1",
     "bill_pred": "2-0",
-    "lenn_pred": ""
+    "lenn_pred": "1-0"
   },
   {
     "home": "Brighton & Hove Albion",
@@ -33,7 +33,7 @@
     "kickoff": "20:00",
     "faz_pred": "2-2",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "2-1"
   },
   {
     "home": "Heart of Midlothian",
@@ -45,7 +45,7 @@
     "kickoff": "20:00",
     "faz_pred": "",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "1-1"
   },
   {
     "home": "AC Omonia",
@@ -57,7 +57,7 @@
     "kickoff": "19:45",
     "faz_pred": "1-2",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "1-1"
   },
   {
     "home": "AFC Bournemouth",
@@ -69,6 +69,6 @@
     "kickoff": "20:00",
     "faz_pred": "2-0",
     "bill_pred": "1-0",
-    "lenn_pred": ""
+    "lenn_pred": "2-0"
   }
 ]
