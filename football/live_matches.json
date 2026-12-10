@@ -1,17 +1,5 @@
 [
   {
-    "home": "Jagiellonia Bialystok",
-    "away": "Crystal Palace",
-    "home_crest": "https://assets.footylogos.com/logos/jagiellonia-bialystok/jagiellonia-bialystok-logo-footylogos.svg",
-    "away_crest": "https://crests.football-data.org/354.png",
-    "comp": "UEFA Europa League",
-    "score": "2-2",
-    "kickoff": "17:45",
-    "faz_pred": "1-2",
-    "bill_pred": "0-1",
-    "lenn_pred": "0-1"
-  },
-  {
     "home": "AC Milan",
     "away": "Sunderland",
     "home_crest": "https://crests.football-data.org/98.png",
@@ -46,6 +34,18 @@
     "faz_pred": "",
     "bill_pred": "1-1",
     "lenn_pred": "1-1"
+  },
+  {
+    "home": "Jagiellonia",
+    "away": "Crystal Palace",
+    "home_crest": "https://assets.footylogos.com/logos/jagiellonia-bialystok/jagiellonia-bialystok-logo-footylogos.svg",
+    "away_crest": "https://crests.football-data.org/354.png",
+    "comp": "UEFA Europa League",
+    "score": "\u2013",
+    "kickoff": "16:45",
+    "faz_pred": "1-2",
+    "bill_pred": "0-1",
+    "lenn_pred": "0-1"
   },
   {
     "home": "AC Omonia",
