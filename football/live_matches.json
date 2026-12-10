@@ -36,34 +36,22 @@
     "lenn_pred": ""
   },
   {
-    "home": "Heart of Midlothian",
-    "away": "Borac Banja Luka",
-    "home_crest": "https://assets.footylogos.com/logos/heart-of-midlothian/heart-of-midlothian-logo-footylogos.svg",
-    "away_crest": "https://www.footylogos.com/dls/logo/rgba-v1/fk-borac-banja-luka.png",
-    "comp": "UEFA Conference League",
-    "score": "\u2013",
-    "kickoff": "20:00",
-    "faz_pred": "",
-    "bill_pred": "1-1",
-    "lenn_pred": ""
-  },
-  {
     "home": "AC Omonia",
     "away": "Celtic",
-    "home_crest": "https://assets.footylogos.com/logos/ac-omonia-nicosia/ac-omonia-nicosia-logo-footylogos.svg",
+    "home_crest": "",
     "away_crest": "https://assets.footylogos.com/logos/celtic/celtic-logo-footylogos.svg",
     "comp": "UEFA Europa League",
     "score": "\u2013",
     "kickoff": "19:45",
     "faz_pred": "1-2",
-    "bill_pred": "1-1",
+    "bill_pred": "",
     "lenn_pred": ""
   },
   {
     "home": "AFC Bournemouth",
     "away": "Viktoria Plze\u0148",
     "home_crest": "https://crests.football-data.org/bournemouth.png",
-    "away_crest": "https://www.footylogos.com/dls/logo/rgba-v1/viktoria-plzen.png",
+    "away_crest": "https://assets.footylogos.com/logos/fc-viktoria-plzen/fc-viktoria-plzen-logo-footylogos.svg",
     "comp": "UEFA Europa League",
     "score": "\u2013",
     "kickoff": "20:00",
