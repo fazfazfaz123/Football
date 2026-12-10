@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@300;400;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #000000;
@@ -56,6 +56,26 @@ body.default-theme {
   --lenn-dim: rgba(52,211,153,0.15);
   --danger: #f87171;
   --header-grad: linear-gradient(135deg, #22d3ee, #a78bfa 50%, #34d399);
+}
+/* Terrace: radical light redesign — pitch atmosphere, Syne/Fraunces, slab layout */
+body.terrace-theme {
+  --bg: #c5d6b8;
+  --surface: #f3f6ee;
+  --surface2: #e4ecd9;
+  --border: #2a3b28;
+  --text: #142018;
+  --muted: #4a5c48;
+  --faz: #c45c0a;
+  --bill: #1b7a4a;
+  --lenn: #245f8f;
+  --faz-dim: rgba(196,92,10,0.14);
+  --bill-dim: rgba(27,122,74,0.14);
+  --lenn-dim: rgba(36,95,143,0.14);
+  --danger: #b42318;
+  --header-grad: linear-gradient(100deg, #1b7a4a 0%, #c45c0a 55%, #245f8f 100%);
+  --terrace-ink: #142018;
+  --terrace-rail: #1b7a4a;
+  color-scheme: light;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
@@ -451,6 +471,277 @@ footer {
 .live-pred { display: flex; align-items: center; gap: 6px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: pulse 1.2s infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* ——— Terrace theme: structural redesign (existing themes untouched) ——— */
+body.terrace-theme {
+  font-family: "Fraunces", Georgia, serif;
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(165deg, rgba(255,255,255,0.35) 0%, transparent 42%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent 0,
+      transparent 14px,
+      rgba(27, 122, 74, 0.07) 14px,
+      rgba(27, 122, 74, 0.07) 15px
+    );
+  background-attachment: fixed;
+}
+body.terrace-theme .container {
+  max-width: 1180px;
+  padding: 20px 14px 72px;
+}
+body.terrace-theme header {
+  display: block;
+  margin: 0 0 28px;
+  padding: 28px 20px 22px;
+  background: var(--terrace-ink);
+  color: #f3f6ee;
+  border-radius: 0 0 28px 0;
+  box-shadow: 8px 8px 0 rgba(27, 122, 74, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+body.terrace-theme header::before {
+  content: "TERRACE";
+  position: absolute;
+  right: -4px;
+  top: 8px;
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 14vw, 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: rgba(243, 246, 238, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+body.terrace-theme header h1 {
+  position: relative;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.65rem, 6.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  max-width: 16ch;
+  background: none;
+  -webkit-text-fill-color: #f3f6ee;
+  color: #f3f6ee;
+}
+body.terrace-theme header h1::after {
+  content: "Matchday board · three plotters";
+  display: block;
+  margin-top: 10px;
+  font-family: "Fraunces", serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(243, 246, 238, 0.72);
+  -webkit-text-fill-color: rgba(243, 246, 238, 0.72);
+}
+body.terrace-theme .leaderboard {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+body.terrace-theme .card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 4px 18px 4px 18px;
+  padding: 16px 16px 14px 18px;
+  box-shadow: 4px 4px 0 rgba(20, 32, 24, 0.12);
+}
+body.terrace-theme .card::before {
+  height: 100%;
+  width: 5px;
+  right: auto;
+  left: 0;
+  top: 0;
+  border-radius: 0;
+}
+body.terrace-theme .card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(20, 32, 24, 0.16);
+}
+body.terrace-theme .card .name {
+  font-family: "Syne", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+body.terrace-theme .card .score {
+  font-family: "Syne", sans-serif;
+  font-size: 2.6rem;
+  letter-spacing: -0.04em;
+}
+body.terrace-theme .card .rank {
+  border-radius: 3px;
+  font-family: "Syne", sans-serif;
+}
+body.terrace-theme .card .season-star { width: 14px; height: 14px; }
+body.terrace-theme .global-season-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  margin: 0 0 22px !important;
+  padding: 0 0 2px;
+  border-bottom: 2px solid var(--border);
+  justify-content: flex-start !important;
+  max-width: 100%;
+}
+body.terrace-theme .global-season-controls .btn {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  padding: 10px 12px 8px;
+  font-family: "Syne", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: -2px;
+  white-space: nowrap;
+}
+body.terrace-theme .global-season-controls .btn:hover,
+body.terrace-theme .global-season-controls .btn.active {
+  background: transparent;
+  color: var(--terrace-ink);
+  border-color: transparent;
+  border-bottom-color: var(--terrace-rail);
+}
+body.terrace-theme .panel {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 rgba(20, 32, 24, 0.1);
+  padding: 18px 16px;
+}
+body.terrace-theme .panel h2 {
+  font-family: "Syne", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+body.terrace-theme .btn {
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 2px 2px 0 rgba(20, 32, 24, 0.1);
+}
+body.terrace-theme .btn:hover,
+body.terrace-theme .btn.active {
+  background: var(--faz-dim);
+  border-color: var(--faz);
+  color: var(--faz);
+}
+body.terrace-theme select,
+body.terrace-theme input[type="search"] {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  font-family: "Fraunces", serif;
+}
+body.terrace-theme th {
+  background: var(--surface2);
+  color: var(--terrace-ink);
+  font-family: "Syne", sans-serif;
+  border-bottom: 2px solid var(--border);
+}
+body.terrace-theme tr:hover td { background: rgba(27, 122, 74, 0.06); }
+body.terrace-theme .modal {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 rgba(20, 32, 24, 0.2);
+}
+body.terrace-theme .modal-overlay { background: rgba(20, 32, 24, 0.72); }
+body.terrace-theme .banger-card,
+body.terrace-theme .h2h-card,
+body.terrace-theme .stadium-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+body.terrace-theme footer {
+  margin-top: 28px;
+  padding-top: 0;
+  border: none;
+}
+body.terrace-theme .theme-switcher {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 rgba(20, 32, 24, 0.12);
+}
+@media (max-width: 720px) {
+  body.terrace-theme .container { padding: 12px 10px 56px; }
+  body.terrace-theme header {
+    padding: 22px 14px 18px;
+    border-radius: 0 0 20px 0;
+    box-shadow: 5px 5px 0 rgba(27, 122, 74, 0.3);
+  }
+  body.terrace-theme header h1 { max-width: none; }
+  body.terrace-theme .card .score { font-size: 2.15rem; }
+  body.terrace-theme .panel { padding: 14px 12px; }
+  body.terrace-theme .global-season-controls .btn {
+    padding: 8px 10px 7px;
+    font-size: 0.72rem;
+  }
+}
+
+.theme-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 480px;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+.theme-switcher button {
+  flex: 1 1 30%;
+  min-width: 96px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.theme-switcher button:last-child { border-right: none; }
+.theme-switcher button:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.theme-switcher button.active {
+  color: var(--faz);
+  background: var(--faz-dim);
+}
+@media (max-width: 720px) {
+  .theme-switcher { max-width: 100%; }
+  .theme-switcher button {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .theme-switcher button:last-child { border-bottom: none; }
+}
 </style>
 </head>
 <body class="starwars-theme">
@@ -715,7 +1006,11 @@ footer {
 
 
   <footer>
-    <button class="btn theme-toggle-btn" onclick="toggleTheme()">⚡ Default Theme</button>
+    <div class="theme-switcher" role="group" aria-label="Dashboard theme">
+      <button type="button" data-theme="starwars" class="active" onclick="setTheme('starwars')">Default</button>
+      <button type="button" data-theme="default" onclick="setTheme('default')">Blue</button>
+      <button type="button" data-theme="terrace" onclick="setTheme('terrace')">Terrace</button>
+    </div>
   </footer>
 </div>
 
@@ -866,41 +1161,64 @@ function closePlayerModal() {
   document.getElementById('playerModal').classList.remove('active');
 }
 
-function toggleTheme() {
+const THEME_CLASSES = ['starwars-theme', 'default-theme', 'terrace-theme'];
+
+function applyThemeClass(theme) {
   const body = document.body;
-  const btn = document.querySelector('.theme-toggle-btn');
-  if (body.classList.contains('starwars-theme')) {
-    body.classList.remove('starwars-theme');
-    body.classList.add('default-theme');
-    localStorage.setItem('dashboard_theme', 'default');
-    btn.textContent = '🌌 Change theme';
-  } else {
-    body.classList.remove('default-theme');
-    body.classList.add('starwars-theme');
-    localStorage.setItem('dashboard_theme', 'starwars');
-    btn.textContent = '⚡ Default Theme';
-  }
+  THEME_CLASSES.forEach(cls => body.classList.remove(cls));
+  const cls = theme === 'default' ? 'default-theme'
+    : theme === 'terrace' ? 'terrace-theme'
+    : 'starwars-theme';
+  body.classList.add(cls);
+  document.querySelectorAll('.theme-switcher [data-theme]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
+  });
+  localStorage.setItem('dashboard_theme', theme);
+}
+
+function refreshChartThemeColors() {
+  if (typeof raceChart === 'undefined' || !raceChart) return;
   const colors = getColors();
   raceChart.data.datasets[0].borderColor = colors.faz;
   raceChart.data.datasets[1].borderColor = colors.bill;
   raceChart.data.datasets[2].borderColor = colors.lenn;
   raceChart.update();
-  rollingChart.data.datasets[0].borderColor = colors.faz;
-  rollingChart.data.datasets[1].borderColor = colors.bill;
-  rollingChart.data.datasets[2].borderColor = colors.lenn;
-  rollingChart.update();
-  compChart.data.datasets[0].backgroundColor = colors.faz;
-  compChart.data.datasets[1].backgroundColor = colors.bill;
-  compChart.data.datasets[2].backgroundColor = colors.lenn;
-  compChart.update();
+  if (typeof rollingChart !== 'undefined' && rollingChart) {
+    rollingChart.data.datasets[0].borderColor = colors.faz;
+    rollingChart.data.datasets[1].borderColor = colors.bill;
+    rollingChart.data.datasets[2].borderColor = colors.lenn;
+    rollingChart.update();
+  }
+  if (typeof compChart !== 'undefined' && compChart) {
+    compChart.data.datasets[0].backgroundColor = colors.faz;
+    compChart.data.datasets[1].backgroundColor = colors.bill;
+    compChart.data.datasets[2].backgroundColor = colors.lenn;
+    compChart.update();
+  }
+}
+
+function setTheme(theme) {
+  if (!['starwars', 'default', 'terrace'].includes(theme)) theme = 'starwars';
+  applyThemeClass(theme);
+  refreshChartThemeColors();
+}
+
+function toggleTheme() {
+  const order = ['starwars', 'default', 'terrace'];
+  const body = document.body;
+  let current = 'starwars';
+  if (body.classList.contains('default-theme')) current = 'default';
+  else if (body.classList.contains('terrace-theme')) current = 'terrace';
+  const next = order[(order.indexOf(current) + 1) % order.length];
+  setTheme(next);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  if (localStorage.getItem('dashboard_theme') === 'default') {
-    document.body.classList.remove('starwars-theme');
-    document.body.classList.add('default-theme');
-    const btn = document.querySelector('.theme-toggle-btn');
-    if (btn) btn.textContent = '🌌 Change theme';
+  const saved = localStorage.getItem('dashboard_theme');
+  if (saved === 'default' || saved === 'terrace' || saved === 'starwars') {
+    applyThemeClass(saved);
+  } else {
+    applyThemeClass('starwars');
   }
   renderBangers();
   renderH2H();
@@ -908,6 +1226,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderStadiums(STADIUMS);
   renderWhatsAppSection();
   initSimulator();
+  refreshChartThemeColors();
 });
 
 const initialColors = getColors();
