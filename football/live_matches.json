@@ -12,6 +12,18 @@
     "lenn_pred": "1-0"
   },
   {
+    "home": "AFC Bournemouth",
+    "away": "Viktoria Plzen",
+    "home_crest": "https://crests.football-data.org/bournemouth.png",
+    "away_crest": "https://assets.footylogos.com/logos/viktoria-plzen/viktoria-plzen-logo-footylogos.svg",
+    "comp": "UEFA Europa League",
+    "score": "2-1",
+    "kickoff": "20:00",
+    "faz_pred": "2-0",
+    "bill_pred": "1-0",
+    "lenn_pred": "2-0"
+  },
+  {
     "home": "Brighton & Hove Albion",
     "away": "AS Monaco",
     "home_crest": "https://crests.football-data.org/397.png",
@@ -34,41 +46,5 @@
     "faz_pred": "",
     "bill_pred": "1-1",
     "lenn_pred": "1-1"
-  },
-  {
-    "home": "Jagiellonia",
-    "away": "Crystal Palace",
-    "home_crest": "https://assets.footylogos.com/logos/jagiellonia-bialystok/jagiellonia-bialystok-logo-footylogos.svg",
-    "away_crest": "https://crests.football-data.org/354.png",
-    "comp": "UEFA Europa League",
-    "score": "\u2013",
-    "kickoff": "17:45",
-    "faz_pred": "1-2",
-    "bill_pred": "0-1",
-    "lenn_pred": "0-1"
-  },
-  {
-    "home": "AC Omonia",
-    "away": "Celtic",
-    "home_crest": "https://assets.footylogos.com/logos/ac-omonia-nicosia/ac-omonia-nicosia-logo-footylogos.svg",
-    "away_crest": "https://assets.footylogos.com/logos/celtic/celtic-logo-footylogos.svg",
-    "comp": "UEFA Europa League",
-    "score": "\u2013",
-    "kickoff": "17:45",
-    "faz_pred": "1-2",
-    "bill_pred": "1-1",
-    "lenn_pred": "1-1"
-  },
-  {
-    "home": "AFC Bournemouth",
-    "away": "Viktoria Plze\u0148",
-    "home_crest": "https://crests.football-data.org/bournemouth.png",
-    "away_crest": "https://www.footylogos.com/dls/logo/rgba-v1/viktoria-plzen.png",
-    "comp": "UEFA Europa League",
-    "score": "\u2013",
-    "kickoff": "20:00",
-    "faz_pred": "2-0",
-    "bill_pred": "1-0",
-    "lenn_pred": "2-0"
   }
 ]
