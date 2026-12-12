@@ -12,18 +12,6 @@
     "lenn_pred": "1-1"
   },
   {
-    "home": "Liverpool",
-    "away": "Leeds United",
-    "home_crest": "https://crests.football-data.org/7118.png",
-    "away_crest": "https://crests.football-data.org/341.png",
-    "comp": "Premier League",
-    "score": "0-0",
-    "kickoff": "15:00",
-    "faz_pred": "2-1",
-    "bill_pred": "2-1",
-    "lenn_pred": "0-1"
-  },
-  {
     "home": "Manchester City",
     "away": "Chelsea",
     "home_crest": "https://crests.football-data.org/65.png",
@@ -34,18 +22,6 @@
     "faz_pred": "2-1",
     "bill_pred": "2-2",
     "lenn_pred": "1-2"
-  },
-  {
-    "home": "Wolverhampton Wanderers",
-    "away": "Millwall",
-    "home_crest": "https://crests.football-data.org/76.png",
-    "away_crest": "https://crests.football-data.org/384.png",
-    "comp": "Championship",
-    "score": "1-1",
-    "kickoff": "15:00",
-    "faz_pred": "2-1",
-    "bill_pred": "1-0",
-    "lenn_pred": "1-0"
   },
   {
     "home": "Oxford United",
