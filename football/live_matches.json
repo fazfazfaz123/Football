@@ -1,17 +1,5 @@
 [
   {
-    "home": "Arsenal",
-    "away": "AFC Bournemouth",
-    "home_crest": "https://crests.football-data.org/57.png",
-    "away_crest": "https://crests.football-data.org/bournemouth.png",
-    "comp": "Premier League",
-    "score": "4-1",
-    "kickoff": "14:00",
-    "faz_pred": "2-0",
-    "bill_pred": "1-0",
-    "lenn_pred": "1-0"
-  },
-  {
     "home": "Brighton & Hove Albion",
     "away": "Everton",
     "home_crest": "https://crests.football-data.org/397.png",
