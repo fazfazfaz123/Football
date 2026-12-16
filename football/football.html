@@ -864,7 +864,7 @@ body.terrace-theme .theme-switcher {
   </div>
 
   <div class="panel">
-    <h2>🏎️ Momentum: Last 20 Matches <button id="momScaleBtn" class="btn" style="font-size:0.75rem;padding:3px 8px;margin-left:8px">Log</button></h2>
+    <h2>🏎️ Momentum: Last 20 Matches <button id="momScaleBtn" class="btn" style="font-size:0.75rem;padding:3px 8px;margin-left:8px">Linear</button></h2>
     <div class="chart-wrap tall">
       <canvas id="rollingChart"></canvas>
     </div>
@@ -1705,7 +1705,7 @@ let rollingChart = new Chart(document.getElementById('rollingChart'), {
         grid: { color: 'rgba(36,48,73,0.5)' },
         ticks: { color: '#8b9bb8', maxRotation: 0 }
       },
-      y: { type: 'logarithmic', max: 100, grid: { color: 'rgba(36,48,73,0.5)' }, ticks: { color: '#8b9bb8', callback: v => v + '%' } }
+      y: { type: 'linear', max: 100, grid: { color: 'rgba(36,48,73,0.5)' }, ticks: { color: '#8b9bb8', callback: v => v + '%' } }
     }
   }
 });
@@ -1713,7 +1713,7 @@ document.getElementById('momScaleBtn').addEventListener('click', () => {
   const y = rollingChart.options.scales.y;
   const isLog = y.type === 'logarithmic';
   y.type = isLog ? 'linear' : 'logarithmic';
-  y.max = isLog ? undefined : 100;
+  y.max = 100;
   document.getElementById('momScaleBtn').textContent = isLog ? 'Linear' : 'Log';
   rollingChart.update();
 });
