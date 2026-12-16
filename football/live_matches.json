@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "home": "Crystal Palace",
+    "away": "Sunderland",
+    "home_crest": "https://crests.football-data.org/354.png",
+    "away_crest": "https://crests.football-data.org/71.png",
+    "comp": "EFL Cup",
+    "score": "1-0",
+    "kickoff": "19:30",
+    "faz_pred": "1-2",
+    "bill_pred": "2-1",
+    "lenn_pred": "2-1"
+  },
+  {
+    "home": "Liverpool",
+    "away": "AFC Bournemouth",
+    "home_crest": "https://crests.football-data.org/7118.png",
+    "away_crest": "https://crests.football-data.org/bournemouth.png",
+    "comp": "EFL Cup",
+    "score": "3-0",
+    "kickoff": "20:00",
+    "faz_pred": "2-0",
+    "bill_pred": "2-1",
+    "lenn_pred": "2-1"
+  }
+]
