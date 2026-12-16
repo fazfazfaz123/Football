@@ -1249,19 +1249,12 @@ function sliceChartToLast2Months(src) {
     const d = String(dates[i] || "").slice(0, 10);
     if (d >= start && d <= end) idx.push(i);
   }
-  const first = idx.length ? idx[0] : 0;
-  const base = {
-    faz: first > 0 ? Number((src.faz || [])[first - 1] || 0) : 0,
-    bill: first > 0 ? Number((src.bill || [])[first - 1] || 0) : 0,
-    lenn: first > 0 ? Number((src.lenn || [])[first - 1] || 0) : 0,
-  };
   const pick = (arr) => idx.map((i) => (arr || [])[i]);
-  const rebase = (arr, origin) => pick(arr).map((v) => Number(v || 0) - origin);
   return {
     dates: idx.map((i) => dates[i]),
-    faz: rebase(src.faz, base.faz),
-    bill: rebase(src.bill, base.bill),
-    lenn: rebase(src.lenn, base.lenn),
+    faz: pick(src.faz),
+    bill: pick(src.bill),
+    lenn: pick(src.lenn),
     faz_daily: src.faz_daily ? pick(src.faz_daily) : undefined,
     bill_daily: src.bill_daily ? pick(src.bill_daily) : undefined,
     lenn_daily: src.lenn_daily ? pick(src.lenn_daily) : undefined,
