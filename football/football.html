@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@300;400;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@300;400;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #000000;
@@ -76,6 +76,27 @@ body.terrace-theme {
   --terrace-ink: #142018;
   --terrace-rail: #1b7a4a;
   color-scheme: light;
+}
+/* Avengers Doomsday: darker / heavier film look; greens stay #1D761C */
+body.doomsday-theme {
+  --bg: #020303;
+  --surface: #080b09;
+  --surface2: #0c100d;
+  --border: #1D761C;
+  --text: #c9d2ca;
+  --muted: #1D761C;
+  --faz: #1D761C;
+  --bill: #1D761C;
+  --lenn: #1D761C;
+  --faz-dim: rgba(29,118,28,0.10);
+  --bill-dim: rgba(29,118,28,0.10);
+  --lenn-dim: rgba(29,118,28,0.10);
+  --danger: #8b1e1e;
+  --header-grad: linear-gradient(120deg, #1D761C 0%, #1D761C 100%);
+  --doom-metal: #050706;
+  --doom-acid: #1D761C;
+  --doom-acid-dim: rgba(29,118,28,0.14);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
@@ -684,11 +705,220 @@ body.terrace-theme .theme-switcher {
   }
 }
 
+/* ——— Avengers Doomsday theme (film-dark / ominous) ——— */
+body.doomsday-theme {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 120% 70% at 50% -20%, rgba(29,118,28,0.07), transparent 50%),
+    radial-gradient(ellipse 80% 55% at 50% 120%, rgba(0,0,0,0.95), transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, transparent 35%, rgba(0,0,0,0.72) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgba(0,0,0,0.18) 3px 4px
+    ),
+    linear-gradient(180deg, #050706 0%, #020303 55%, #000000 100%);
+  font-family: 'Outfit', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+body.doomsday-theme .container {
+  position: relative;
+}
+body.doomsday-theme .container::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(29,118,28,0.05), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.25), transparent 18%, transparent 78%, rgba(0,0,0,0.55));
+}
+body.doomsday-theme .container > * {
+  position: relative;
+  z-index: 1;
+}
+body.doomsday-theme .doom-motif {
+  display: block;
+  width: 132px;
+  height: 74px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 1px solid #1D761C;
+  border-radius: 2px;
+  background: #000;
+  opacity: 0.98;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.85)) drop-shadow(0 0 8px rgba(29,118,28,0.22));
+}
+body.doomsday-theme header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  margin-bottom: 28px;
+  border: 1px solid #1D761C;
+  border-radius: 2px;
+  background:
+    linear-gradient(165deg, #0a0e0b 0%, #040605 55%, #010201 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 13px,
+      rgba(29,118,28,0.035) 13px 14px
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(29,118,28,0.08),
+    inset 0 -18px 40px rgba(0,0,0,0.55),
+    0 18px 40px rgba(0,0,0,0.75);
+}
+body.doomsday-theme header h1 {
+  font-family: 'Cinzel', 'Syne', serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1D761C;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #1D761C;
+  background-clip: unset;
+  text-shadow: 0 2px 0 #000, 0 0 24px rgba(29,118,28,0.2);
+}
+body.doomsday-theme .leaderboard {
+  gap: 14px;
+}
+body.doomsday-theme .card {
+  border-radius: 2px;
+  background: linear-gradient(165deg, #0b0f0c, #050706 70%, #030403);
+  border-color: #1D761C;
+  box-shadow:
+    inset 0 0 0 1px rgba(29,118,28,0.08),
+    inset 0 -20px 36px rgba(0,0,0,0.45),
+    0 14px 28px rgba(0,0,0,0.55);
+}
+body.doomsday-theme .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #1D761C, transparent 90%);
+  opacity: 0.85;
+}
+body.doomsday-theme .card .name {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #9aa89c;
+}
+body.doomsday-theme .card .score {
+  color: #1D761C;
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(29,118,28,0.25);
+}
+body.doomsday-theme .card .rank {
+  color: #6a776c;
+}
+body.doomsday-theme .panel {
+  border-radius: 2px;
+  border-color: #1D761C;
+  background: linear-gradient(180deg, #090c0a 0%, #050706 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(29,118,28,0.06),
+    0 16px 36px rgba(0,0,0,0.6);
+}
+body.doomsday-theme .panel h2 {
+  font-family: 'Cinzel', 'Syne', serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: #1D761C;
+  text-shadow: 0 1px 0 #000;
+}
+body.doomsday-theme .btn {
+  border-radius: 1px;
+  border-color: #1D761C;
+  background: #070a08;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.6);
+}
+body.doomsday-theme .btn:hover,
+body.doomsday-theme .btn.active {
+  border-color: #1D761C;
+  color: #1D761C;
+  background: rgba(29,118,28,0.12);
+  box-shadow: inset 0 0 0 1px rgba(29,118,28,0.2);
+}
+body.doomsday-theme .global-season-controls .btn:hover,
+body.doomsday-theme .global-season-controls .btn.active {
+  border-bottom-color: #1D761C;
+}
+body.doomsday-theme th {
+  color: #1D761C;
+  letter-spacing: 0.06em;
+  background: rgba(0,0,0,0.35);
+}
+body.doomsday-theme tr:hover td { background: rgba(29,118,28,0.06); }
+body.doomsday-theme .table-scroll,
+body.doomsday-theme .modal {
+  background: #060806;
+  border-color: #1D761C;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.8);
+}
+body.doomsday-theme .modal-overlay { background: rgba(0,0,0,0.88); }
+body.doomsday-theme .live-panel {
+  border-color: #1D761C;
+  box-shadow: 0 0 0 1px rgba(29,118,28,0.15), 0 18px 40px rgba(0,0,0,0.7);
+}
+body.doomsday-theme .live-dot { background: #1D761C; box-shadow: 0 0 8px rgba(29,118,28,0.4); }
+body.doomsday-theme .theme-switcher {
+  border-color: #1D761C;
+  background: #050706;
+  max-width: 640px;
+  border-radius: 2px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+body.doomsday-theme .theme-switcher button.active {
+  color: #1D761C;
+  background: rgba(29,118,28,0.14);
+}
+body.doomsday-theme footer {
+  border-top: 1px solid #1D761C;
+  padding-top: 18px;
+  box-shadow: inset 0 12px 24px rgba(0,0,0,0.35);
+}
+body.doomsday-theme select,
+body.doomsday-theme input[type="search"] {
+  background: #050706;
+  border-color: #1D761C;
+  color: #c9d2ca;
+}
+@media (max-width: 720px) {
+  body.doomsday-theme header {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+  body.doomsday-theme .doom-motif {
+    width: 88px;
+    height: 50px;
+  }
+  body.doomsday-theme header h1 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+    letter-spacing: 0.05em;
+  }
+  body.doomsday-theme .panel { padding: 14px 12px; }
+  body.doomsday-theme .card .score { font-size: 2.05rem; }
+  body.doomsday-theme .container::before {
+    background: linear-gradient(180deg, rgba(0,0,0,0.35), transparent 22%, transparent 75%, rgba(0,0,0,0.65));
+  }
+}
+
+.doom-motif { display: none; }
+
 .theme-switcher {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  max-width: 480px;
+  max-width: 640px;
   gap: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -696,7 +926,7 @@ body.terrace-theme .theme-switcher {
   background: var(--surface2);
 }
 .theme-switcher button {
-  flex: 1 1 30%;
+  flex: 1 1 22%;
   min-width: 96px;
   background: transparent;
   border: none;
@@ -718,18 +948,22 @@ body.terrace-theme .theme-switcher {
 @media (max-width: 720px) {
   .theme-switcher { max-width: 100%; }
   .theme-switcher button {
-    flex: 1 1 100%;
-    border-right: none;
+    flex: 1 1 50%;
+    border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     min-width: 0;
+    font-size: 0.74rem;
+    padding: 10px 8px;
   }
-  .theme-switcher button:last-child { border-bottom: none; }
+  .theme-switcher button:nth-child(2n) { border-right: none; }
+  .theme-switcher button:nth-last-child(-n+2) { border-bottom: none; }
 }
 </style>
 </head>
-<body class="starwars-theme">
+<body class="doomsday-theme">
 <div class="container">
   <header>
+    <img class="doom-motif" src="assets/doom-header.jpg" alt="" width="132" height="74" decoding="async">
     <div>
       <h1>⚽ Evil Plotters · Predictions</h1>
     </div>
@@ -991,9 +1225,10 @@ body.terrace-theme .theme-switcher {
 
   <footer>
     <div class="theme-switcher" role="group" aria-label="Dashboard theme">
-      <button type="button" data-theme="starwars" class="active" onclick="setTheme('starwars')">Default</button>
+      <button type="button" data-theme="starwars" onclick="setTheme('starwars')">Default</button>
       <button type="button" data-theme="default" onclick="setTheme('default')">Blue</button>
       <button type="button" data-theme="terrace" onclick="setTheme('terrace')">Terrace</button>
+      <button type="button" data-theme="doomsday" class="active" onclick="setTheme('doomsday')">Avengers Doomsday</button>
     </div>
   </footer>
 </div>
@@ -1145,13 +1380,15 @@ function closePlayerModal() {
   document.getElementById('playerModal').classList.remove('active');
 }
 
-const THEME_CLASSES = ['starwars-theme', 'default-theme', 'terrace-theme'];
+const THEME_CLASSES = ['starwars-theme', 'default-theme', 'terrace-theme', 'doomsday-theme'];
+const THEME_IDS = ['starwars', 'default', 'terrace', 'doomsday'];
 
 function applyThemeClass(theme) {
   const body = document.body;
   THEME_CLASSES.forEach(cls => body.classList.remove(cls));
   const cls = theme === 'default' ? 'default-theme'
     : theme === 'terrace' ? 'terrace-theme'
+    : theme === 'doomsday' ? 'doomsday-theme'
     : 'starwars-theme';
   body.classList.add(cls);
   document.querySelectorAll('.theme-switcher [data-theme]').forEach(btn => {
@@ -1182,28 +1419,25 @@ function refreshChartThemeColors() {
 }
 
 function setTheme(theme) {
-  if (!['starwars', 'default', 'terrace'].includes(theme)) theme = 'starwars';
+  if (!THEME_IDS.includes(theme)) theme = 'doomsday';
   applyThemeClass(theme);
   refreshChartThemeColors();
 }
 
 function toggleTheme() {
-  const order = ['starwars', 'default', 'terrace'];
+  const order = THEME_IDS;
   const body = document.body;
-  let current = 'starwars';
+  let current = 'doomsday';
   if (body.classList.contains('default-theme')) current = 'default';
   else if (body.classList.contains('terrace-theme')) current = 'terrace';
+  else if (body.classList.contains('starwars-theme')) current = 'starwars';
   const next = order[(order.indexOf(current) + 1) % order.length];
   setTheme(next);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem('dashboard_theme');
-  if (saved === 'default' || saved === 'terrace' || saved === 'starwars') {
-    applyThemeClass(saved);
-  } else {
-    applyThemeClass('starwars');
-  }
+  // Always open on Avengers Doomsday; footer toggle still switches themes for the session.
+  applyThemeClass('doomsday');
   renderBangers();
   renderH2H();
   renderUpcoming();
