@@ -1,17 +1,5 @@
 [
   {
-    "home": "Fleetwood Town",
-    "away": "Everton",
-    "home_crest": "https://assets.footylogos.com/logos/fleetwood-town/fleetwood-town-logo-footylogos.svg",
-    "away_crest": "https://crests.football-data.org/62.png",
-    "comp": "EFL Cup",
-    "score": "0-4",
-    "kickoff": "20:00",
-    "faz_pred": "0-2",
-    "bill_pred": "0-3",
-    "lenn_pred": "0-1"
-  },
-  {
     "home": "Pafos",
     "away": "Heart of Midlothian",
     "home_crest": "https://assets.footylogos.com/logos/pafos-fc/pafos-fc-logo-footylogos.svg",
