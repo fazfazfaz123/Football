@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "home": "West Bromwich Albion",
+    "away": "Sheffield United",
+    "home_crest": "https://crests.football-data.org/74.png",
+    "away_crest": "https://crests.football-data.org/356.png",
+    "comp": "Championship",
+    "score": "\u2013",
+    "kickoff": "20:00",
+    "faz_pred": "1-0",
+    "bill_pred": "1-1",
+    "lenn_pred": "1-1"
+  }
+]
