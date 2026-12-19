@@ -5,7 +5,7 @@
     "home_crest": "https://crests.football-data.org/402.png",
     "away_crest": "https://crests.football-data.org/67.png",
     "comp": "Premier League",
-    "score": "1-0",
+    "score": "1-1",
     "kickoff": "12:30",
     "faz_pred": "2-1",
     "bill_pred": "1-1",
@@ -48,18 +48,6 @@
     "lenn_pred": "3-0"
   },
   {
-    "home": "AFC Wimbledon",
-    "away": "Oxford United",
-    "home_crest": "https://assets.footylogos.com/logos/afc-wimbledon/afc-wimbledon-logo-footylogos.svg",
-    "away_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
-    "comp": "EFL League One",
-    "score": "\u2013",
-    "kickoff": "15:00",
-    "faz_pred": "0-1",
-    "bill_pred": "0-2",
-    "lenn_pred": "1-1"
-  },
-  {
     "home": "Norwich City",
     "away": "Wolverhampton Wanderers",
     "home_crest": "https://crests.football-data.org/68.png",
@@ -70,5 +58,17 @@
     "faz_pred": "0-1",
     "bill_pred": "1-1",
     "lenn_pred": "1-2"
+  },
+  {
+    "home": "AFC Wimbledon",
+    "away": "Oxford United",
+    "home_crest": "https://assets.footylogos.com/logos/afc-wimbledon/afc-wimbledon-logo-footylogos.svg",
+    "away_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
+    "comp": "EFL League One",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "0-1",
+    "bill_pred": "0-2",
+    "lenn_pred": "1-1"
   }
 ]
