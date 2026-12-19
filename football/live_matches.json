@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "home": "AFC Wimbledon",
+    "away": "Oxford United",
+    "home_crest": "https://assets.footylogos.com/logos/afc-wimbledon/afc-wimbledon-logo-footylogos.svg",
+    "away_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
+    "comp": "EFL League One",
+    "score": "\u2013",
+    "kickoff": "15:00",
+    "faz_pred": "0-1",
+    "bill_pred": "0-2",
+    "lenn_pred": "1-1"
+  }
+]
