@@ -10,17 +10,5 @@
     "faz_pred": "3-1",
     "bill_pred": "2-0",
     "lenn_pred": "1-0"
-  },
-  {
-    "home": "Manchester City",
-    "away": "Hull City",
-    "home_crest": "https://crests.football-data.org/65.png",
-    "away_crest": "https://crests.football-data.org/322.png",
-    "comp": "Premier League",
-    "score": "2-1",
-    "kickoff": "15:00",
-    "faz_pred": "4-0",
-    "bill_pred": "2-0",
-    "lenn_pred": "3-0"
   }
 ]
