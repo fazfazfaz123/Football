@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;600;700&family=Outfit:wght@300;400;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;600;700&family=Libre+Baskerville:wght@400;700&family=Oswald:wght@500;600;700&family=Outfit:wght@300;400;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #000000;
@@ -96,6 +96,27 @@ body.doomsday-theme {
   --doom-metal: #050706;
   --doom-acid: #1D761C;
   --doom-acid-dim: rgba(29,118,28,0.14);
+  color-scheme: dark;
+}
+/* Dune (1984 Lynch): sand, spice, deep red and black */
+body.dune-theme {
+  --bg: #0b0504;
+  --surface: #1a0c09;
+  --surface2: #24110c;
+  --border: #8a2a1c;
+  --text: #f0d7b0;
+  --muted: #c4a078;
+  --faz: #e8b15a;
+  --bill: #d4452a;
+  --lenn: #7eb6e0;
+  --faz-dim: rgba(232,177,90,0.16);
+  --bill-dim: rgba(212,69,42,0.18);
+  --lenn-dim: rgba(126,182,224,0.16);
+  --danger: #ff6a4a;
+  --header-grad: linear-gradient(110deg, #e8b15a 0%, #c43a22 52%, #7eb6e0 100%);
+  --dune-sand: #e0c090;
+  --dune-spice: #c43a22;
+  --dune-ink: #0b0504;
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -223,9 +244,15 @@ header .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
   z-index: 0;
   pointer-events: none;
 }
+.card .player-tile-dune { display: none; }
 .card.faz .player-tile-bg { object-position: center 35%; }
 .card.bill .player-tile-bg { object-position: center 22%; }
 .card.lenn .player-tile-bg { object-position: center 39%; }
+body.dune-theme .card .player-tile-default { display: none; }
+body.dune-theme .card .player-tile-dune { display: block; }
+body.dune-theme .card.faz .player-tile-dune { object-position: center 28%; }
+body.dune-theme .card.bill .player-tile-dune { object-position: 32% 36%; }
+body.dune-theme .card.lenn .player-tile-dune { object-position: center 14%; }
 .card.faz::after,
 .card.bill::after,
 .card.lenn::after {
@@ -316,6 +343,38 @@ body.doomsday-theme .card.faz .score,
 body.doomsday-theme .card.bill .score,
 body.doomsday-theme .card.lenn .score {
   text-shadow: 0 2px 0 #000, 0 0 14px rgba(29,118,28,0.45);
+}
+body.dune-theme .card.faz::after,
+body.dune-theme .card.bill::after,
+body.dune-theme .card.lenn::after {
+  background:
+    linear-gradient(180deg, rgba(12,5,3,0.28) 0%, rgba(12,5,3,0.62) 100%),
+    linear-gradient(90deg, rgba(8,3,2,0.58) 0%, rgba(18,6,4,0.18) 52%, rgba(8,3,2,0.46) 100%);
+}
+body.dune-theme .card.faz .rank,
+body.dune-theme .card.bill .rank,
+body.dune-theme .card.lenn .rank {
+  background: rgba(12,5,3,0.72);
+}
+body.dune-theme .card.faz .name,
+body.dune-theme .card.bill .name,
+body.dune-theme .card.lenn .name,
+body.dune-theme .card.faz .rank,
+body.dune-theme .card.bill .rank,
+body.dune-theme .card.lenn .rank,
+body.dune-theme .card.faz .meta,
+body.dune-theme .card.bill .meta,
+body.dune-theme .card.lenn .meta,
+body.dune-theme .card.faz .meta span strong,
+body.dune-theme .card.bill .meta span strong,
+body.dune-theme .card.lenn .meta span strong {
+  color: #f3ddb8;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.7);
+}
+body.dune-theme .card.faz .score,
+body.dune-theme .card.bill .score,
+body.dune-theme .card.lenn .score {
+  text-shadow: 0 2px 0 #1a0804, 0 0 16px rgba(0,0,0,0.75);
 }
 .card .meta {
   display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
@@ -790,7 +849,7 @@ body.terrace-theme footer {
 }
 body.terrace-theme .theme-switcher {
   width: 100%;
-  max-width: 420px;
+  max-width: 780px;
   background: var(--surface);
   border: 2px solid var(--border);
   box-shadow: 3px 3px 0 rgba(20, 32, 24, 0.12);
@@ -995,7 +1054,7 @@ body.doomsday-theme .live-dot { background: #1D761C; box-shadow: 0 0 8px rgba(29
 body.doomsday-theme .theme-switcher {
   border-color: #1D761C;
   background: #050706;
-  max-width: 640px;
+  max-width: 860px;
   border-radius: 2px;
   box-shadow: 0 10px 28px rgba(0,0,0,0.55);
 }
@@ -1036,12 +1095,240 @@ body.doomsday-theme input[type="search"] {
 }
 
 .doom-motif { display: none; }
+.dune-motif { display: none; }
+
+/* ——— Dune theme (1984 Lynch: sand, spice, deep red, black) ——— */
+body.dune-theme {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 80% -10%, rgba(196,58,34,0.28), transparent 52%),
+    radial-gradient(ellipse 70% 40% at 12% 8%, rgba(126,182,224,0.08), transparent 48%),
+    radial-gradient(ellipse 120% 70% at 50% 110%, rgba(80,36,16,0.55), transparent 58%),
+    repeating-linear-gradient(
+      -18deg,
+      transparent 0 11px,
+      rgba(224,192,144,0.035) 11px 12px
+    ),
+    linear-gradient(180deg, #140806 0%, #0b0504 48%, #070302 100%);
+  font-family: 'Oswald', 'Libre Baskerville', sans-serif;
+  letter-spacing: 0.03em;
+}
+body.dune-theme .container {
+  position: relative;
+}
+body.dune-theme .container::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(196,58,34,0.12), transparent 62%),
+    linear-gradient(180deg, rgba(20,6,4,0.2), transparent 20%, transparent 78%, rgba(8,3,2,0.62));
+}
+body.dune-theme .container > * {
+  position: relative;
+  z-index: 1;
+}
+body.dune-theme .dune-motif {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  border: none;
+  border-radius: 0;
+  background: #120604;
+  opacity: 1;
+  filter: none;
+  z-index: 0;
+  pointer-events: none;
+}
+body.dune-theme header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  min-height: 460px;
+  padding: 24px 22px 18px;
+  margin-bottom: 28px;
+  border: 1px solid #8a2a1c;
+  border-radius: 0;
+  background: #120604;
+  box-shadow:
+    inset 0 1px 0 rgba(224,192,144,0.12),
+    inset 0 -22px 44px rgba(12,4,3,0.62),
+    0 18px 40px rgba(0,0,0,0.7);
+}
+body.dune-theme header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10,3,2,0.55) 0%, rgba(18,6,4,0.12) 48%, rgba(12,4,3,0.28) 100%),
+    linear-gradient(180deg, rgba(8,2,2,0.04) 0%, rgba(18,6,4,0.18) 62%, rgba(18,6,4,0.62) 100%);
+}
+body.dune-theme header > div {
+  position: relative;
+  z-index: 2;
+}
+body.dune-theme header h1 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.42rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f0d7b0;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #f0d7b0;
+  background-clip: unset;
+  text-shadow: 0 2px 0 #1a0804, 0 0 22px rgba(196,58,34,0.45);
+}
+body.dune-theme .leaderboard {
+  gap: 14px;
+}
+body.dune-theme .card {
+  border-radius: 0;
+  min-height: 118px;
+  background: linear-gradient(165deg, #24110c, #140806 70%, #0b0504);
+  border-color: #8a2a1c;
+  box-shadow:
+    inset 0 0 0 1px rgba(224,192,144,0.08),
+    inset 0 -18px 32px rgba(0,0,0,0.4),
+    0 14px 28px rgba(0,0,0,0.5);
+}
+body.dune-theme .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, #e8b15a, #c43a22 70%, transparent 100%);
+  opacity: 0.9;
+}
+body.dune-theme .card .name {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #f3ddb8;
+}
+body.dune-theme .card.faz .score { color: #e8b15a; }
+body.dune-theme .card.bill .score { color: #ff6a4a; }
+body.dune-theme .card.lenn .score { color: #9fd0f0; }
+body.dune-theme .card .rank {
+  color: #e0c090;
+  border-radius: 0;
+}
+body.dune-theme .panel {
+  border-radius: 0;
+  border-color: #8a2a1c;
+  background: linear-gradient(180deg, #1c0d09 0%, #120806 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(224,192,144,0.08),
+    0 16px 36px rgba(0,0,0,0.55);
+}
+body.dune-theme .panel h2 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  color: #e8b15a;
+  text-shadow: 0 1px 0 #1a0804;
+}
+body.dune-theme .btn {
+  border-radius: 0;
+  border-color: #8a2a1c;
+  background: #160a07;
+  color: #f0d7b0;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.55);
+}
+body.dune-theme .btn:hover,
+body.dune-theme .btn.active {
+  border-color: #e8b15a;
+  color: #e8b15a;
+  background: rgba(196,58,34,0.18);
+  box-shadow: inset 0 0 0 1px rgba(232,177,90,0.22);
+}
+body.dune-theme .global-season-controls .btn:hover,
+body.dune-theme .global-season-controls .btn.active {
+  border-bottom-color: #e8b15a;
+}
+body.dune-theme th {
+  color: #e8b15a;
+  letter-spacing: 0.06em;
+  background: rgba(12,5,3,0.55);
+}
+body.dune-theme tr:hover td { background: rgba(196,58,34,0.1); }
+body.dune-theme .table-scroll,
+body.dune-theme .modal {
+  background: #140806;
+  border-color: #8a2a1c;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.78);
+}
+body.dune-theme .modal-overlay { background: rgba(8,3,2,0.88); }
+body.dune-theme .live-panel {
+  border-color: #c43a22;
+  box-shadow: 0 0 0 1px rgba(196,58,34,0.22), 0 18px 40px rgba(0,0,0,0.65);
+}
+body.dune-theme .live-dot { background: #c43a22; box-shadow: 0 0 8px rgba(196,58,34,0.5); }
+body.dune-theme .theme-switcher {
+  border-color: #8a2a1c;
+  background: #140806;
+  max-width: 860px;
+  border-radius: 0;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+}
+body.dune-theme .theme-switcher button.active {
+  color: #e8b15a;
+  background: rgba(196,58,34,0.22);
+}
+body.dune-theme footer {
+  border-top: 1px solid #8a2a1c;
+  padding-top: 18px;
+  box-shadow: inset 0 12px 24px rgba(0,0,0,0.32);
+}
+body.dune-theme select,
+body.dune-theme input[type="search"] {
+  background: #140806;
+  border-color: #8a2a1c;
+  color: #f0d7b0;
+  border-radius: 0;
+}
+@media (max-width: 720px) {
+  body.dune-theme header {
+    gap: 12px;
+    min-height: 220px;
+    padding: 16px 12px 14px;
+  }
+  body.dune-theme .dune-motif {
+    object-position: center 46%;
+  }
+  body.dune-theme .card {
+    min-height: 112px;
+  }
+  body.dune-theme header h1 {
+    font-size: 1.02rem;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+  }
+  body.dune-theme .panel { padding: 14px 12px; }
+  body.dune-theme .card .score { font-size: 2.05rem; }
+  body.dune-theme .container::before {
+    background: linear-gradient(180deg, rgba(20,6,4,0.28), transparent 22%, transparent 75%, rgba(8,3,2,0.62));
+  }
+}
 
 .theme-switcher {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  max-width: 640px;
+  max-width: 860px;
   gap: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1049,7 +1336,7 @@ body.doomsday-theme input[type="search"] {
   background: var(--surface2);
 }
 .theme-switcher button {
-  flex: 1 1 22%;
+  flex: 1 1 18%;
   min-width: 96px;
   background: transparent;
   border: none;
@@ -1079,14 +1366,19 @@ body.doomsday-theme input[type="search"] {
     padding: 10px 8px;
   }
   .theme-switcher button:nth-child(2n) { border-right: none; }
-  .theme-switcher button:nth-last-child(-n+2) { border-bottom: none; }
+  .theme-switcher button:nth-child(5) {
+    flex-basis: 100%;
+    border-right: none;
+    border-bottom: none;
+  }
 }
 </style>
 </head>
-<body class="doomsday-theme">
+<body class="dune-theme">
 <div class="container">
   <header>
     <img class="doom-motif" src="assets/doom-header.jpg" alt="" decoding="async">
+    <img class="dune-motif" src="assets/dune-header.jpg" alt="" decoding="async">
     <div>
       <h1>⚽ Evil Plotters · Predictions</h1>
     </div>
@@ -1099,7 +1391,8 @@ body.doomsday-theme input[type="search"] {
 
   <div class="leaderboard">
     <div class="card faz" onclick="openPlayerModal('Faz')">
-      <img class="player-tile-bg" src="assets/faz-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-default" src="assets/faz-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" src="assets/faz-tile-dune.jpg" alt="" decoding="async">
       <span class="rank" id="rank-faz">1st</span>
       <div class="name-row">
         <div class="name">Faz</div>
@@ -1115,7 +1408,8 @@ body.doomsday-theme input[type="search"] {
       </div>
     </div>
     <div class="card bill" onclick="openPlayerModal('Bill')">
-      <img class="player-tile-bg" src="assets/bill-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-default" src="assets/bill-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" src="assets/bill-tile-dune.jpg" alt="" decoding="async">
       <span class="rank" id="rank-bill">2nd</span>
       <div class="name-row">
         <div class="name">Bill</div>
@@ -1131,7 +1425,8 @@ body.doomsday-theme input[type="search"] {
       </div>
     </div>
     <div class="card lenn" onclick="openPlayerModal('Lenn')">
-      <img class="player-tile-bg" src="assets/lenn-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-default" src="assets/lenn-tile.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" src="assets/lenn-tile-dune.jpg" alt="" decoding="async">
       <span class="rank" id="rank-lenn">3rd</span>
       <div class="name-row">
         <div class="name">Lenn</div>
@@ -1354,7 +1649,8 @@ body.doomsday-theme input[type="search"] {
       <button type="button" data-theme="starwars" onclick="setTheme('starwars')">Default</button>
       <button type="button" data-theme="default" onclick="setTheme('default')">Blue</button>
       <button type="button" data-theme="terrace" onclick="setTheme('terrace')">Terrace</button>
-      <button type="button" data-theme="doomsday" class="active" onclick="setTheme('doomsday')">Avengers Doomsday</button>
+      <button type="button" data-theme="doomsday" onclick="setTheme('doomsday')">Avengers Doomsday</button>
+      <button type="button" data-theme="dune" class="active" onclick="setTheme('dune')">Dune</button>
     </div>
   </footer>
 </div>
@@ -1506,8 +1802,8 @@ function closePlayerModal() {
   document.getElementById('playerModal').classList.remove('active');
 }
 
-const THEME_CLASSES = ['starwars-theme', 'default-theme', 'terrace-theme', 'doomsday-theme'];
-const THEME_IDS = ['starwars', 'default', 'terrace', 'doomsday'];
+const THEME_CLASSES = ['starwars-theme', 'default-theme', 'terrace-theme', 'doomsday-theme', 'dune-theme'];
+const THEME_IDS = ['starwars', 'default', 'terrace', 'doomsday', 'dune'];
 
 function applyThemeClass(theme) {
   const body = document.body;
@@ -1515,6 +1811,7 @@ function applyThemeClass(theme) {
   const cls = theme === 'default' ? 'default-theme'
     : theme === 'terrace' ? 'terrace-theme'
     : theme === 'doomsday' ? 'doomsday-theme'
+    : theme === 'dune' ? 'dune-theme'
     : 'starwars-theme';
   body.classList.add(cls);
   document.querySelectorAll('.theme-switcher [data-theme]').forEach(btn => {
@@ -1545,7 +1842,7 @@ function refreshChartThemeColors() {
 }
 
 function setTheme(theme) {
-  if (!THEME_IDS.includes(theme)) theme = 'doomsday';
+  if (!THEME_IDS.includes(theme)) theme = 'dune';
   applyThemeClass(theme);
   refreshChartThemeColors();
 }
@@ -1557,13 +1854,14 @@ function toggleTheme() {
   if (body.classList.contains('default-theme')) current = 'default';
   else if (body.classList.contains('terrace-theme')) current = 'terrace';
   else if (body.classList.contains('starwars-theme')) current = 'starwars';
+  else if (body.classList.contains('dune-theme')) current = 'dune';
   const next = order[(order.indexOf(current) + 1) % order.length];
   setTheme(next);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  // Always open on Avengers Doomsday; footer toggle still switches themes for the session.
-  applyThemeClass('doomsday');
+  // Always open on Dune; footer toggle still switches themes for the session.
+  applyThemeClass('dune');
   renderBangers();
   renderH2H();
   renderUpcoming();
