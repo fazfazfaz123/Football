@@ -9,7 +9,7 @@
     "kickoff": "14:00",
     "faz_pred": "3-0",
     "bill_pred": "2-0",
-    "lenn_pred": ""
+    "lenn_pred": "2-0"
   },
   {
     "home": "Nottingham Forest",
@@ -21,7 +21,7 @@
     "kickoff": "14:00",
     "faz_pred": "1-1",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "0-1"
   },
   {
     "home": "Sunderland",
@@ -33,7 +33,7 @@
     "kickoff": "14:00",
     "faz_pred": "1-1",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "1-1"
   },
   {
     "home": "Arsenal",
@@ -45,6 +45,6 @@
     "kickoff": "16:30",
     "faz_pred": "2-1",
     "bill_pred": "2-0",
-    "lenn_pred": ""
+    "lenn_pred": "1-0"
   }
 ]
