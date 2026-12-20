@@ -208,6 +208,115 @@ header .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
 .card.faz .score { color: var(--faz); }
 .card.bill .score { color: var(--bill); }
 .card.lenn .score { color: var(--lenn); }
+.card.faz,
+.card.bill,
+.card.lenn {
+  isolation: isolate;
+}
+.card .player-tile-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.card.faz .player-tile-bg { object-position: center 35%; }
+.card.bill .player-tile-bg { object-position: center 22%; }
+.card.lenn .player-tile-bg { object-position: center 39%; }
+.card.faz::after,
+.card.bill::after,
+.card.lenn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.34) 100%),
+    linear-gradient(90deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.38) 100%);
+}
+.card.faz > .rank,
+.card.bill > .rank,
+.card.lenn > .rank {
+  position: absolute;
+  z-index: 2;
+}
+.card.faz > .name-row,
+.card.bill > .name-row,
+.card.lenn > .name-row,
+.card.faz > .score-row,
+.card.bill > .score-row,
+.card.lenn > .score-row {
+  position: relative;
+  z-index: 2;
+}
+.card.faz .rank,
+.card.bill .rank,
+.card.lenn .rank {
+  z-index: 2;
+  background: rgba(0,0,0,0.55);
+}
+.card.faz::before,
+.card.bill::before,
+.card.lenn::before { z-index: 3; }
+.card.faz .name,
+.card.bill .name,
+.card.lenn .name,
+.card.faz .score,
+.card.bill .score,
+.card.lenn .score,
+.card.faz .meta,
+.card.bill .meta,
+.card.lenn .meta,
+.card.faz .meta span strong,
+.card.bill .meta span strong,
+.card.lenn .meta span strong {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.55);
+}
+body.terrace-theme .card.faz::after,
+body.terrace-theme .card.bill::after,
+body.terrace-theme .card.lenn::after {
+  background:
+    linear-gradient(180deg, rgba(243,246,238,0.68) 0%, rgba(243,246,238,0.58) 100%);
+}
+body.terrace-theme .card.faz .rank,
+body.terrace-theme .card.bill .rank,
+body.terrace-theme .card.lenn .rank {
+  background: rgba(243,246,238,0.88);
+}
+body.terrace-theme .card.faz .name,
+body.terrace-theme .card.bill .name,
+body.terrace-theme .card.lenn .name,
+body.terrace-theme .card.faz .score,
+body.terrace-theme .card.bill .score,
+body.terrace-theme .card.lenn .score,
+body.terrace-theme .card.faz .meta,
+body.terrace-theme .card.bill .meta,
+body.terrace-theme .card.lenn .meta,
+body.terrace-theme .card.faz .meta span strong,
+body.terrace-theme .card.bill .meta span strong,
+body.terrace-theme .card.lenn .meta span strong {
+  text-shadow: 0 1px 0 rgba(243,246,238,0.95);
+}
+body.doomsday-theme .card.faz .name,
+body.doomsday-theme .card.bill .name,
+body.doomsday-theme .card.lenn .name,
+body.doomsday-theme .card.faz .rank,
+body.doomsday-theme .card.bill .rank,
+body.doomsday-theme .card.lenn .rank,
+body.doomsday-theme .card.faz .meta,
+body.doomsday-theme .card.bill .meta,
+body.doomsday-theme .card.lenn .meta {
+  color: #d7e0d8;
+}
+body.doomsday-theme .card.faz .score,
+body.doomsday-theme .card.bill .score,
+body.doomsday-theme .card.lenn .score {
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(29,118,28,0.45);
+}
 .card .meta {
   display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
   font-size: 0.78rem; color: var(--muted); margin-top: 0;
@@ -990,6 +1099,7 @@ body.doomsday-theme input[type="search"] {
 
   <div class="leaderboard">
     <div class="card faz" onclick="openPlayerModal('Faz')">
+      <img class="player-tile-bg" src="assets/faz-tile.jpg" alt="" decoding="async">
       <span class="rank" id="rank-faz">1st</span>
       <div class="name-row">
         <div class="name">Faz</div>
@@ -1005,6 +1115,7 @@ body.doomsday-theme input[type="search"] {
       </div>
     </div>
     <div class="card bill" onclick="openPlayerModal('Bill')">
+      <img class="player-tile-bg" src="assets/bill-tile.jpg" alt="" decoding="async">
       <span class="rank" id="rank-bill">2nd</span>
       <div class="name-row">
         <div class="name">Bill</div>
@@ -1020,6 +1131,7 @@ body.doomsday-theme input[type="search"] {
       </div>
     </div>
     <div class="card lenn" onclick="openPlayerModal('Lenn')">
+      <img class="player-tile-bg" src="assets/lenn-tile.jpg" alt="" decoding="async">
       <span class="rank" id="rank-lenn">3rd</span>
       <div class="name-row">
         <div class="name">Lenn</div>
