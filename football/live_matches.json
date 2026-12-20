@@ -1,17 +1,5 @@
 [
   {
-    "home": "Brighton & Hove Albion",
-    "away": "Ipswich Town",
-    "home_crest": "https://crests.football-data.org/397.png",
-    "away_crest": "https://crests.football-data.org/349.png",
-    "comp": "Premier League",
-    "score": "4-0",
-    "kickoff": "14:00",
-    "faz_pred": "3-0",
-    "bill_pred": "2-0",
-    "lenn_pred": "2-0"
-  },
-  {
     "home": "Nottingham Forest",
     "away": "Everton",
     "home_crest": "https://crests.football-data.org/351.png",
