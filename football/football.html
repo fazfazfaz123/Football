@@ -256,6 +256,11 @@ body.dune-theme .card .player-tile-dune { display: block; }
 body.dune-theme .card.faz .player-tile-dune { object-position: center 8%; }
 body.dune-theme .card.bill .player-tile-dune { object-position: 32% 36%; }
 body.dune-theme .card.lenn .player-tile-dune { object-position: center 14%; }
+html[data-dune-tiles="2"] body.dune-theme .card .player-tile-dune { filter: brightness(1.25) contrast(1.05); }
+html[data-dune-tiles="2"] body.dune-theme .card.faz .player-tile-dune { object-position: center 34%; }
+html[data-dune-tiles="2"] body.dune-theme .card.bill .player-tile-dune { object-position: center 32%; }
+/* Lenn2.png has a stray caption glyph on its right edge; scale uniformly to crop it. */
+html[data-dune-tiles="2"] body.dune-theme .card.lenn .player-tile-dune { object-position: center 22%; transform: scale(1.04); }
 .card.faz::after,
 .card.bill::after,
 .card.lenn::after {
@@ -1391,7 +1396,7 @@ body.dune-theme input[type="search"] {
   <div class="leaderboard">
     <div class="card faz" onclick="openPlayerModal('Faz')">
       <img class="player-tile-bg player-tile-default" src="assets/faz-tile.jpg" alt="" decoding="async">
-      <img class="player-tile-bg player-tile-dune" src="assets/faz-tile-dune.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" data-dune-src="assets/faz-tile-dune.jpg" data-dune-alt-src="assets/Faz2.png" alt="" decoding="async">
       <span class="rank" id="rank-faz">1st</span>
       <div class="name-row">
         <div class="name">Faz</div>
@@ -1408,7 +1413,7 @@ body.dune-theme input[type="search"] {
     </div>
     <div class="card bill" onclick="openPlayerModal('Bill')">
       <img class="player-tile-bg player-tile-default" src="assets/bill-tile.jpg" alt="" decoding="async">
-      <img class="player-tile-bg player-tile-dune" src="assets/bill-tile-dune.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" data-dune-src="assets/bill-tile-dune.jpg" data-dune-alt-src="assets/Bill2.png" alt="" decoding="async">
       <span class="rank" id="rank-bill">2nd</span>
       <div class="name-row">
         <div class="name">Bill</div>
@@ -1425,7 +1430,7 @@ body.dune-theme input[type="search"] {
     </div>
     <div class="card lenn" onclick="openPlayerModal('Lenn')">
       <img class="player-tile-bg player-tile-default" src="assets/lenn-tile.jpg" alt="" decoding="async">
-      <img class="player-tile-bg player-tile-dune" src="assets/lenn-tile-dune.jpg" alt="" decoding="async">
+      <img class="player-tile-bg player-tile-dune" data-dune-src="assets/lenn-tile-dune.jpg" data-dune-alt-src="assets/Lenn2.png" alt="" decoding="async">
       <span class="rank" id="rank-lenn">3rd</span>
       <div class="name-row">
         <div class="name">Lenn</div>
@@ -1441,6 +1446,26 @@ body.dune-theme input[type="search"] {
       </div>
     </div>
   </div>
+  <script>
+  // Dune tiles: all three players flip together between set 1 (*-tile-dune.jpg)
+  // and set 2 (*2.png) on each reload. If storage is blocked, pick at random.
+  (function () {
+    var KEY = 'dune_tile_set';
+    var set;
+    try {
+      set = localStorage.getItem(KEY) === '1' ? '2' : '1';
+      localStorage.setItem(KEY, set);
+    } catch (e) {
+      set = Math.random() < 0.5 ? '1' : '2';
+    }
+    document.documentElement.setAttribute('data-dune-tiles', set);
+    document.querySelectorAll('.card .player-tile-dune').forEach(function (img) {
+      var primary = img.getAttribute('data-dune-src');
+      var alt = img.getAttribute('data-dune-alt-src');
+      img.src = (set === '2' && alt) ? alt : primary;
+    });
+  })();
+  </script>
 
   <div class="controls global-season-controls" id="globalSeasonControls" style="margin: 0 0 24px; justify-content: center;"></div>
 
@@ -2056,7 +2081,7 @@ function applyThemeClass(theme) {
   document.querySelectorAll('.theme-switcher [data-theme]').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-theme') === theme);
   });
-  localStorage.setItem('dashboard_theme', theme);
+  try { localStorage.setItem('dashboard_theme', theme); } catch (e) {}
 }
 
 function refreshChartThemeColors() {
