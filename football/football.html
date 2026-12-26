@@ -1902,25 +1902,43 @@ function kickoffPassed(m) {
   return diff >= 0 && diff <= 150;
 }
 
+// A reading older than LIVE_FRESH_MS only ticks within normal time and is marked "~": it never
+// invents an added-time number ("~45'+"). Beyond STALE_ADDED_MAX past the period's end the first
+// half is probably over ("HT?") until STALE_HT_MAX; after that only "Live" is honest.
+const STALE_ADDED_MAX = 15;
+const STALE_HT_MAX = 35;
+const STALE_BREAK_MAX = 25;
+
 // Returns { text, isBreak } or null. Ticks forward locally between readings,
 // capped per period (45/90/105/120) with "+N" for added time; breaks freeze.
 function minuteFromReading(ev) {
   const name = ev.name, detail = ev.detail;
+  const stale = Date.now() - ev.at > LIVE_FRESH_MS;
   if (ev.state === 'post') {
     if (/PEN/.test(name) || /pen/i.test(detail)) return { text: 'Pens', isBreak: true };
     if (/AET|EXTRA/.test(name) || /aet/i.test(detail)) return { text: 'AET', isBreak: true };
     return { text: 'FT', isBreak: true };
   }
   if (/SHOOTOUT|PENALT/.test(name) || ev.period >= 5) return { text: 'Pens', isBreak: false };
-  if (/HALFTIME|HALF_TIME/.test(name)) return { text: ev.period >= 3 ? 'ET HT' : 'HT', isBreak: true };
+  if (/HALFTIME|HALF_TIME/.test(name)) {
+    if (Date.now() - ev.at > STALE_BREAK_MAX * 60000) return { text: 'Live', isBreak: true };
+    return { text: ev.period >= 3 ? 'ET HT' : 'HT', isBreak: true };
+  }
   if (/END_OF_REGULATION|END_REGULATION/.test(name)) return { text: 'ET', isBreak: true };
   if (/END_OF_EXTRA|END_EXTRA/.test(name)) return { text: 'Pens', isBreak: true };
   const mm = /(\d+)\s*'?\s*(?:\+\s*(\d+))?/.exec(ev.clock);
   if (!mm || ev.period < 1) return { text: 'Live', isBreak: true };
   const cap = ESPN_PERIOD_CAPS[Math.min(ev.period, 4) - 1];
   const ticked = Math.floor(Math.max(0, Date.now() - ev.at) / 60000);
-  const minute = Number(mm[1]) + Number(mm[2] || 0) + ticked;
-  return { text: minute > cap ? cap + "'+" + (minute - cap) : minute + "'", isBreak: false };
+  const base = Number(mm[1]) + Number(mm[2] || 0);
+  const minute = base + ticked;
+  const fmt = n => (n > cap ? cap + "'+" + (n - cap) : n + "'");
+  if (!stale) return { text: fmt(minute), isBreak: false };
+  if (minute > cap + STALE_ADDED_MAX) {
+    if (ev.period === 1 && minute <= cap + STALE_HT_MAX) return { text: 'HT?', isBreak: true };
+    return { text: 'Live', isBreak: true };
+  }
+  return { text: minute > cap ? '~' + cap + "'+" : '~' + minute + "'", isBreak: true };
 }
 
 function liveMinuteFor(m) {
@@ -1999,6 +2017,10 @@ async function pollPaLive() {
     paFeed = { at: Date.now(), events: (data.matches || []).map(x => parsePaMatch(x, skew, fileAt)).filter(Boolean) };
     liveDiag.pa.events = paFeed.events.length;
     if (data.error) liveDiag.pa.serverError = String(data.error);
+    const lastPoll = Date.parse((data.poller || {}).last_poll || '');
+    liveDiag.pa.file = Number.isFinite(fileAt) ? fileAt - skew : null;
+    liveDiag.pa.lastPoll = Number.isFinite(lastPoll) ? lastPoll - skew : null;
+    liveDiag.pa.pollerError = (data.poller || {}).last_error || '';
     liveSourceUpdated();
   } catch (e) {
     liveDiag.pa = { at: Date.now(), error: diagError(e) };
@@ -2042,11 +2064,17 @@ function renderLiveDebug() {
   if (liveDiag.espnNote) lines.push('ESPN direct / PA: ' + liveDiag.espnNote);
   Object.keys(liveDiag.espn).forEach(slug => lines.push('ESPN ' + slug + ': ' + result(liveDiag.espn[slug])));
   if (liveDiag.pa) lines.push('PA /live: ' + result(liveDiag.pa));
+  if (liveDiag.pa && (liveDiag.pa.file || liveDiag.pa.lastPoll)) {
+    lines.push('PA poller: file written ' + (liveDiag.pa.file ? t(liveDiag.pa.file) + ' (' + ago(liveDiag.pa.file) + ')' : '?')
+      + ', last poll ' + (liveDiag.pa.lastPoll ? t(liveDiag.pa.lastPoll) + ' (' + ago(liveDiag.pa.lastPoll) + ')' : '?')
+      + (liveDiag.pa.pollerError ? ', last error: ' + liveDiag.pa.pollerError : ''));
+  }
   LIVE_MATCHES.forEach(m => {
     const r = bestLiveReading(m);
     const lm = liveMinuteFor(m);
     let src;
-    if (r) src = r.source + ' (' + r.state + ', ESPN read ' + t(r.at) + ', ' + ago(r.at) + ')';
+    if (r) src = r.source + ' (' + r.state + ', ESPN read ' + t(r.at) + ', ' + ago(r.at)
+      + (Date.now() - r.at > LIVE_FRESH_MS ? ', stale' : '') + ')';
     else if (!ESPN_LIVE_SLUGS[m.comp]) src = 'none (league not on ESPN)';
     else if (lm) src = 'none (kickoff passed, no reading yet)';
     else src = 'none';
