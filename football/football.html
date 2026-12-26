@@ -667,6 +667,11 @@ footer {
 .live-pred { display: flex; align-items: center; gap: 6px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: pulse 1.2s infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+/* Negative side margins let "45'+2" / "FT (P)" overflow the 30px phone score column evenly. */
+.live-min { display: block; margin: 1px -10px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--danger); white-space: nowrap; text-align: center; }
+.live-min.is-break { color: var(--muted); }
+body.doomsday-theme .live-min { color: var(--text); }
+body.doomsday-theme .live-min.is-break { color: #2fa12d; }
 
 /* ——— Terrace theme: structural redesign (existing themes untouched) ——— */
 body.terrace-theme {
@@ -1686,10 +1691,162 @@ async function refreshLiveMatches() {
 }
 setInterval(refreshLiveMatches, 60000);
 
+// ESPN scoreboard overlay: minute + fresher score straight from ESPN (CORS-open).
+// Anything missing, stale or failed falls back to LIVE_MATCHES exactly as before.
+const ESPN_LIVE_SLUGS = {
+  'Premier League': 'eng.1',
+  'Championship': 'eng.2',
+  'EFL League One': 'eng.3',
+  'EFL Cup': 'eng.league_cup',
+  'FA Cup': 'eng.fa',
+  'Scottish Premiership': 'sco.1',
+  'UEFA Champions League': 'uefa.champions',
+  'UEFA Europa League': 'uefa.europa',
+  'UEFA Conference League': 'uefa.europa.conf',
+  'UEFA Nations League': 'uefa.nations',
+};
+const ESPN_POLL_MS = 30000;
+const ESPN_STALE_MS = 180000;
+const ESPN_PERIOD_CAPS = [45, 90, 105, 120];
+const espnFeeds = {};
+
+function londonNowParts() {
+  const parts = {};
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+  return { ymd: parts.year + parts.month + parts.day, mins: Number(parts.hour) * 60 + Number(parts.minute) };
+}
+
+function espnTeamKey(name) {
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/&/g, ' and ').replace(/\b(fc|afc|cf|sc)\b/g, ' ')
+    .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function espnSameTeam(a, b) {
+  const x = espnTeamKey(a), y = espnTeamKey(b);
+  if (!x || !y) return false;
+  if (x === y || x.includes(y) || y.includes(x)) return true;
+  const tx = x.split(' ').filter(t => t.length > 2);
+  const ty = y.split(' ').filter(t => t.length > 2);
+  if (!tx.length || !ty.length) return false;
+  return tx.every(t => ty.includes(t)) || ty.every(t => tx.includes(t));
+}
+
+function parseEspnEvent(ev, at) {
+  const comp = (ev.competitions || [])[0];
+  if (!comp) return null;
+  const st = ev.status || comp.status || {};
+  const type = st.type || {};
+  let home = null, away = null;
+  (comp.competitors || []).forEach(c => { if (c.homeAway === 'home') home = c; else if (c.homeAway === 'away') away = c; });
+  if (!home || !away) return null;
+  const names = c => [(c.team || {}).displayName, (c.team || {}).shortDisplayName].filter(Boolean);
+  return {
+    home: names(home), away: names(away),
+    hg: String(home.score ?? ''), ag: String(away.score ?? ''),
+    state: String(type.state || ''), name: String(type.name || '').toUpperCase(),
+    detail: String(type.shortDetail || ''), clock: String(st.displayClock || ''),
+    period: Number(st.period) || 0, at,
+  };
+}
+
+function espnFor(m) {
+  const feed = espnFeeds[ESPN_LIVE_SLUGS[m.comp]];
+  if (!feed || Date.now() - feed.at > ESPN_STALE_MS) return null;
+  return feed.events.find(e =>
+    e.home.some(n => espnSameTeam(m.home, n)) && e.away.some(n => espnSameTeam(m.away, n))
+  ) || null;
+}
+
+function liveScoreFor(m) {
+  const ev = espnFor(m);
+  if (ev && ev.state !== 'pre' && /^\d+$/.test(ev.hg) && /^\d+$/.test(ev.ag)) return ev.hg + '-' + ev.ag;
+  return m.score;
+}
+
+// Returns { text, isBreak } or null. Ticks forward locally between polls,
+// capped per period (45/90/105/120) with "+N" for added time; breaks freeze.
+function liveMinuteFor(m) {
+  const ev = espnFor(m);
+  if (!ev || ev.state === 'pre' || !ev.state) return null;
+  const name = ev.name, detail = ev.detail;
+  if (ev.state === 'post') {
+    if (/PEN/.test(name) || /pen/i.test(detail)) return { text: 'Pens', isBreak: true };
+    if (/AET|EXTRA/.test(name) || /aet/i.test(detail)) return { text: 'AET', isBreak: true };
+    return { text: 'FT', isBreak: true };
+  }
+  if (/SHOOTOUT|PENALT/.test(name) || ev.period >= 5) return { text: 'Pens', isBreak: false };
+  if (/HALFTIME|HALF_TIME/.test(name)) return { text: ev.period >= 3 ? 'ET HT' : 'HT', isBreak: true };
+  if (/END_OF_REGULATION|END_REGULATION/.test(name)) return { text: 'ET', isBreak: true };
+  if (/END_OF_EXTRA|END_EXTRA/.test(name)) return { text: 'Pens', isBreak: true };
+  const mm = /(\d+)\s*'?\s*(?:\+\s*(\d+))?/.exec(ev.clock);
+  if (!mm || ev.period < 1) return null;
+  const cap = ESPN_PERIOD_CAPS[Math.min(ev.period, 4) - 1];
+  const ticked = Math.floor(Math.max(0, Date.now() - ev.at) / 60000);
+  const minute = Number(mm[1]) + Number(mm[2] || 0) + ticked;
+  return { text: minute > cap ? cap + "'+" + (minute - cap) : minute + "'", isBreak: false };
+}
+
+function liveMinuteHtml(m) {
+  const lm = liveMinuteFor(m);
+  if (!lm) return '';
+  return '<span class="live-min' + (lm.isBreak ? ' is-break' : '') + '">' + lm.text + '</span>';
+}
+
+function liveNeedsEspn(m, now) {
+  if (!ESPN_LIVE_SLUGS[m.comp]) return false;
+  const ev = espnFor(m);
+  if (ev && ev.state === 'post') return false;
+  if (ev && ev.state === 'in') return true;
+  if (m.score && m.score !== '–') return true;
+  const ko = /^(\d{1,2}):(\d{2})/.exec(m.kickoff || '');
+  if (!ko) return false;
+  const diff = now.mins - (Number(ko[1]) * 60 + Number(ko[2]));
+  return diff >= -15 && diff <= 180;
+}
+
+async function pollEspnLive() {
+  const now = londonNowParts();
+  const slugs = [...new Set(LIVE_MATCHES.filter(m => liveNeedsEspn(m, now)).map(m => ESPN_LIVE_SLUGS[m.comp]))];
+  if (!slugs.length) return;
+  let updated = false;
+  await Promise.all(slugs.map(async slug => {
+    try {
+      const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/scoreboard?dates=' + now.ymd);
+      if (!r.ok) return;
+      const data = await r.json();
+      const at = Date.now();
+      espnFeeds[slug] = { at, events: (data.events || []).map(ev => parseEspnEvent(ev, at)).filter(Boolean) };
+      updated = true;
+    } catch (e) {}
+  }));
+  if (updated) renderLiveMatches();
+}
+
+function tickLiveMinutes() {
+  document.querySelectorAll('#liveMatches .live-match[data-live-idx]').forEach(el => {
+    const m = LIVE_MATCHES[Number(el.getAttribute('data-live-idx'))];
+    const vs = el.querySelector('.fixture-vs');
+    if (!m || !vs) return;
+    const old = vs.querySelector('.live-min');
+    const html = liveMinuteHtml(m);
+    if ((old ? old.outerHTML : '') === html) return;
+    if (old) old.remove();
+    if (html) vs.insertAdjacentHTML('beforeend', html);
+  });
+}
+
+setInterval(pollEspnLive, ESPN_POLL_MS);
+setInterval(tickLiveMinutes, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pollEspnLive(); });
+
 function renderLiveMatches() {
   const panel = document.getElementById('livePanel');
   const heading = document.getElementById('liveHeading');
-  const anyLive = LIVE_MATCHES.some(m => m.score && m.score !== '–');
+  const anyLive = LIVE_MATCHES.some(m => { const s = liveScoreFor(m); return s && s !== '–'; });
   if (heading) heading.innerHTML = anyLive ? '<span class="live-dot"></span> Live now' : "Today's games";
   const container = document.getElementById('liveMatches');
   if (!panel || !container || !LIVE_MATCHES.length) {
@@ -1697,8 +1854,9 @@ function renderLiveMatches() {
     return;
   }
   panel.style.display = 'block';
-  container.innerHTML = LIVE_MATCHES.map(m => {
-    const score = (m.score && m.score !== '–') ? m.score : (m.kickoff || '–');
+  container.innerHTML = LIVE_MATCHES.map((m, idx) => {
+    const liveScore = liveScoreFor(m);
+    const score = (liveScore && liveScore !== '–') ? liveScore : (m.kickoff || '–');
     const players = [
       { name: 'Faz', pred: m.faz_pred, color: 'var(--faz)' },
       { name: 'Bill', pred: m.bill_pred, color: 'var(--bill)' },
@@ -1718,11 +1876,11 @@ function renderLiveMatches() {
       const cross = impossible ? ' ❌' : '';
       return `<span class="live-pred" style="color:${p.color}"><strong>${p.name}</strong> ${p.pred || '–'}${eyes}${cross}</span>`;
     }).join('');
-    return `<div class="live-match">
+    return `<div class="live-match" data-live-idx="${String(idx)}">
       <div class="live-header">
         <div class="fixture-cell">
           <div class="team-home"><span class="team-name">${shortTeam(m.home)}</span>${m.home_crest ? `<img src="${m.home_crest}" alt="">` : ''}</div>
-          <div class="fixture-vs">${score}</div>
+          <div class="fixture-vs">${score}${liveMinuteHtml(m)}</div>
           <div class="team-away">${m.away_crest ? `<img src="${m.away_crest}" alt="">` : ''}<span class="team-name">${shortTeam(m.away)}</span></div>
         </div>
         <span>${m.comp}</span>
@@ -1732,9 +1890,10 @@ function renderLiveMatches() {
   }).join('');
 }
 renderLiveMatches();
+pollEspnLive();
 
 const TODAYS_MATCHES = [{"home": "Newcastle", "away": "Man City", "comp": "Premier League", "faz_default": "1 - 3", "bill_default": "2 - 3", "lenn_default": "1 - 3"}];
-const CHRISTMAS = [{"season": "2017/18", "bottom": "Faz", "xmas_score": 0, "final_pos": 2, "final_score": 4}, {"season": "2018/19", "bottom": "Faz", "xmas_score": 0, "final_pos": 2, "final_score": 0}, {"season": "2019/20", "bottom": "Faz", "xmas_score": 0, "final_pos": 3, "final_score": 1}, {"season": "2020/21", "bottom": "Faz", "xmas_score": 2, "final_pos": 3, "final_score": 34}, {"season": "2021/22", "bottom": "Faz", "xmas_score": 16, "final_pos": 3, "final_score": 39}, {"season": "2022/23", "bottom": "Faz", "xmas_score": 13, "final_pos": 3, "final_score": 36}, {"season": "2023/24", "bottom": "Bill", "xmas_score": 14, "final_pos": 3, "final_score": 51}, {"season": "2024/25", "bottom": "Lenn", "xmas_score": 19, "final_pos": 3, "final_score": 68}, {"season": "2025/26", "bottom": "Faz", "xmas_score": 28, "final_pos": 3, "final_score": 68}];
+const CHRISTMAS = [{"season": "2017/18", "bottom": "Faz", "xmas_score": 0, "final_pos": 2, "final_score": 4, "in_progress": false}, {"season": "2018/19", "bottom": "Faz", "xmas_score": 0, "final_pos": 2, "final_score": 0, "in_progress": false}, {"season": "2019/20", "bottom": "Faz", "xmas_score": 0, "final_pos": 3, "final_score": 1, "in_progress": false}, {"season": "2020/21", "bottom": "Faz", "xmas_score": 2, "final_pos": 3, "final_score": 34, "in_progress": false}, {"season": "2021/22", "bottom": "Faz", "xmas_score": 16, "final_pos": 3, "final_score": 39, "in_progress": false}, {"season": "2022/23", "bottom": "Faz", "xmas_score": 13, "final_pos": 3, "final_score": 36, "in_progress": false}, {"season": "2023/24", "bottom": "Bill", "xmas_score": 14, "final_pos": 3, "final_score": 51, "in_progress": false}, {"season": "2024/25", "bottom": "Lenn", "xmas_score": 19, "final_pos": 3, "final_score": 68, "in_progress": false}, {"season": "2025/26", "bottom": "Faz", "xmas_score": 28, "final_pos": 3, "final_score": 68, "in_progress": false}, {"season": "2026/27", "bottom": "Lenn", "xmas_score": 29, "final_pos": 3, "final_score": 30, "in_progress": true}];
 
 function renderChristmas() {
   const panel = document.getElementById('christmasPanel');
