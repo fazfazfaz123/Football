@@ -89,8 +89,8 @@
     "home_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
     "away_crest": "https://assets.footylogos.com/logos/plymouth-argyle/plymouth-argyle-logo-footylogos.svg",
     "comp": "EFL League One",
-    "score": "0-1",
-    "kickoff": "15:00",
+    "score": "\u2013",
+    "kickoff": "14:00",
     "faz_pred": "2-1",
     "bill_pred": "2-0",
     "lenn_pred": "1-0"
