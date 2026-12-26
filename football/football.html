@@ -672,6 +672,7 @@ footer {
 .live-min.is-break { color: var(--muted); }
 body.doomsday-theme .live-min { color: var(--text); }
 body.doomsday-theme .live-min.is-break { color: #2fa12d; }
+.live-debug { margin-top: 8px; padding: 6px 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; line-height: 1.4; white-space: pre-wrap; word-break: break-word; color: var(--text); background: var(--surface2); border: 1px dashed var(--border); border-radius: 6px; }
 
 /* ——— Terrace theme: structural redesign (existing themes untouched) ——— */
 body.terrace-theme {
@@ -1676,20 +1677,32 @@ const STADIUMS = [{"stadium": "Mbanq Valley Parade", "club": "Bradford City", "m
 
 const LIVE_MATCHES = [{"home": "Hull City", "away": "Liverpool", "home_crest": "https://crests.football-data.org/322.png", "away_crest": "https://crests.football-data.org/7118.png", "comp": "Premier League", "score": "1-1", "kickoff": "17:30", "faz_pred": "1-3", "bill_pred": "1-2", "lenn_pred": "0-2"}, {"home": "Newcastle United", "away": "Manchester City", "home_crest": "https://crests.football-data.org/67.png", "away_crest": "https://crests.football-data.org/65.png", "comp": "Premier League", "score": "\u2013", "kickoff": "20:00", "faz_pred": "1-3", "bill_pred": "2-3", "lenn_pred": "1-3"}];
 
+const LIVE_DEBUG = /(?:^|[?&])debug=1(?:&|$)/.test(location.search);
+const liveDiag = { json: null, espn: {}, espnNote: '' };
+
+function diagError(e) {
+  return (e && e.name ? e.name + ': ' : '') + String((e && e.message) || e);
+}
+
 async function refreshLiveMatches() {
   try {
-    const r = await fetch("./live_matches.json?t=" + Date.now());
+    const r = await fetch("./live_matches.json?t=" + Date.now(), { cache: 'no-store' });
+    liveDiag.json = { at: Date.now(), status: r.status };
     if (r.ok) {
       const data = await r.json();
+      liveDiag.json.count = Array.isArray(data) ? data.length : null;
       if (JSON.stringify(data) !== JSON.stringify(LIVE_MATCHES)) {
         LIVE_MATCHES.length = 0;
         data.forEach(m => LIVE_MATCHES.push(m));
         renderLiveMatches();
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    liveDiag.json = { at: Date.now(), error: diagError(e) };
+  }
+  renderLiveDebug();
 }
-setInterval(refreshLiveMatches, 60000);
+setInterval(refreshLiveMatches, 30000);
 
 // ESPN scoreboard overlay: minute + fresher score straight from ESPN (CORS-open).
 // Anything missing, stale or failed falls back to LIVE_MATCHES exactly as before.
@@ -1767,10 +1780,34 @@ function liveScoreFor(m) {
   return m.score;
 }
 
+// The poller only redeploys on score/phase changes, so a half can pass with no
+// new anchor; beyond this the clock is treated as dead (e.g. poller stopped).
+const POLLER_CLOCK_MAX_AGE_MS = 65 * 60000;
+
+// Clock the poller saved from ESPN into live_matches.json, for phones that can't reach ESPN.
+function pollerClockFor(m) {
+  if (!m.espn_state || !m.espn_fetched_at) return null;
+  const at = Date.parse(m.espn_fetched_at);
+  if (!Number.isFinite(at)) return null;
+  if (m.espn_state !== 'post' && Date.now() - at > POLLER_CLOCK_MAX_AGE_MS) return null;
+  return {
+    state: String(m.espn_state), name: String(m.espn_status || '').toUpperCase(), detail: '',
+    clock: String(m.espn_clock || ''), period: Number(m.espn_period) || 0, at,
+  };
+}
+
+function liveClockFor(m) {
+  const ev = espnFor(m);
+  if (ev) return { ev, source: 'espn' };
+  const pc = pollerClockFor(m);
+  return pc ? { ev: pc, source: 'poller' } : null;
+}
+
 // Returns { text, isBreak } or null. Ticks forward locally between polls,
 // capped per period (45/90/105/120) with "+N" for added time; breaks freeze.
 function liveMinuteFor(m) {
-  const ev = espnFor(m);
+  const lc = liveClockFor(m);
+  const ev = lc && lc.ev;
   if (!ev || ev.state === 'pre' || !ev.state) return null;
   const name = ev.name, detail = ev.detail;
   if (ev.state === 'post') {
@@ -1811,19 +1848,66 @@ function liveNeedsEspn(m, now) {
 async function pollEspnLive() {
   const now = londonNowParts();
   const slugs = [...new Set(LIVE_MATCHES.filter(m => liveNeedsEspn(m, now)).map(m => ESPN_LIVE_SLUGS[m.comp]))];
-  if (!slugs.length) return;
+  liveDiag.espnNote = slugs.length ? '' : 'not polling (no live or near-kickoff ESPN games)';
+  if (!slugs.length) {
+    renderLiveDebug();
+    return;
+  }
   let updated = false;
   await Promise.all(slugs.map(async slug => {
     try {
       const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/scoreboard?dates=' + now.ymd);
+      liveDiag.espn[slug] = { at: Date.now(), status: r.status };
       if (!r.ok) return;
       const data = await r.json();
       const at = Date.now();
       espnFeeds[slug] = { at, events: (data.events || []).map(ev => parseEspnEvent(ev, at)).filter(Boolean) };
+      liveDiag.espn[slug].events = espnFeeds[slug].events.length;
       updated = true;
-    } catch (e) {}
+    } catch (e) {
+      liveDiag.espn[slug] = { at: Date.now(), error: diagError(e) };
+    }
   }));
   if (updated) renderLiveMatches();
+  else renderLiveDebug();
+}
+
+// ?debug=1 readout so a phone can show what it actually sees.
+function renderLiveDebug() {
+  if (!LIVE_DEBUG) return;
+  const panel = document.getElementById('livePanel');
+  if (!panel) return;
+  let box = document.getElementById('liveDebug');
+  if (!box) {
+    box = document.createElement('pre');
+    box.id = 'liveDebug';
+    box.className = 'live-debug';
+    panel.appendChild(box);
+  }
+  const t = ms => new Date(ms).toLocaleTimeString('en-GB', { timeZone: 'Europe/London' });
+  const ago = ms => Math.round((Date.now() - ms) / 1000) + 's ago';
+  const lines = ['Live debug ' + t(Date.now()) + ' (London)', 'Browser: ' + navigator.userAgent];
+  const j = liveDiag.json;
+  lines.push('live_matches.json: ' + (!j ? 'not fetched yet'
+    : (j.error ? 'ERROR ' + j.error : 'HTTP ' + j.status + (j.count != null ? ', ' + j.count + ' games' : '')) + ' at ' + t(j.at)));
+  if (liveDiag.espnNote) lines.push('ESPN direct: ' + liveDiag.espnNote);
+  Object.keys(liveDiag.espn).forEach(slug => {
+    const d = liveDiag.espn[slug];
+    lines.push('ESPN ' + slug + ': ' + (d.error ? 'ERROR ' + d.error
+      : 'HTTP ' + d.status + (d.events != null ? ', ' + d.events + ' events' : '')) + ' at ' + t(d.at));
+  });
+  LIVE_MATCHES.forEach(m => {
+    const lc = liveClockFor(m);
+    const lm = liveMinuteFor(m);
+    let src = 'none';
+    if (lc && lc.source === 'espn') src = 'ESPN direct';
+    else if (lc) src = 'poller (ESPN read ' + t(lc.ev.at) + ', ' + ago(lc.ev.at) + ')';
+    else if (m.espn_fetched_at) src = 'none (poller clock too old: ' + m.espn_fetched_at + ')';
+    else if (!ESPN_LIVE_SLUGS[m.comp]) src = 'none (league not on ESPN)';
+    else src = 'none (no clock in live_matches.json)';
+    lines.push(shortTeam(m.home) + ' v ' + shortTeam(m.away) + ': ' + (lm ? lm.text : '–') + ' via ' + src);
+  });
+  box.textContent = lines.join('\n');
 }
 
 function tickLiveMinutes() {
@@ -1837,6 +1921,7 @@ function tickLiveMinutes() {
     if (old) old.remove();
     if (html) vs.insertAdjacentHTML('beforeend', html);
   });
+  renderLiveDebug();
 }
 
 setInterval(pollEspnLive, ESPN_POLL_MS);
@@ -1888,8 +1973,10 @@ function renderLiveMatches() {
       <div class="live-preds">${preds}</div>
     </div>`;
   }).join('');
+  renderLiveDebug();
 }
 renderLiveMatches();
+refreshLiveMatches();
 pollEspnLive();
 
 const TODAYS_MATCHES = [{"home": "Newcastle", "away": "Man City", "comp": "Premier League", "faz_default": "1 - 3", "bill_default": "2 - 3", "lenn_default": "1 - 3"}];
