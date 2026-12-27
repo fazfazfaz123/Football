@@ -5,16 +5,16 @@
     "home_crest": "https://crests.football-data.org/66.png",
     "away_crest": "https://crests.football-data.org/351.png",
     "comp": "Premier League",
-    "score": "0-0",
+    "score": "1-0",
     "kickoff": "16:30",
     "faz_pred": "2-1",
     "bill_pred": "1-1",
     "lenn_pred": "2-1",
-    "espn_clock": "48'",
+    "espn_clock": "49'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-27T17:35:38+00:00"
+    "espn_fetched_at": "2026-12-27T17:36:38+00:00"
   },
   {
     "home": "Crystal Palace",
@@ -31,6 +31,6 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2026-12-27T17:35:38+00:00"
+    "espn_fetched_at": "2026-12-27T17:36:38+00:00"
   }
 ]
