@@ -10,10 +10,10 @@
     "faz_pred": "0-3",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "4'",
+    "espn_clock": "33'",
     "espn_period": 1,
     "espn_state": "in",
-    "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-27T19:04:23+00:00"
+    "espn_status": "STATUS_IN_PROGRESS",
+    "espn_fetched_at": "2026-12-27T19:33:23+00:00"
   }
 ]
