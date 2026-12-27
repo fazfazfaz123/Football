@@ -5,15 +5,15 @@
     "home_crest": "https://crests.football-data.org/354.png",
     "away_crest": "https://crests.football-data.org/57.png",
     "comp": "Premier League",
-    "score": "0-1",
+    "score": "1-1",
     "kickoff": "19:00",
     "faz_pred": "0-3",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "80'",
+    "espn_clock": "81'",
     "espn_period": 2,
     "espn_state": "in",
-    "espn_status": "STATUS_IN_PROGRESS",
-    "espn_fetched_at": "2026-12-27T20:37:25+00:00"
+    "espn_status": "STATUS_SECOND_HALF",
+    "espn_fetched_at": "2026-12-27T20:38:25+00:00"
   }
 ]
