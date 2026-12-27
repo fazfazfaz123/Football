@@ -5,16 +5,16 @@
     "home_crest": "https://crests.football-data.org/66.png",
     "away_crest": "https://crests.football-data.org/351.png",
     "comp": "Premier League",
-    "score": "\u2013",
+    "score": "0-0",
     "kickoff": "16:30",
     "faz_pred": "2-1",
     "bill_pred": "1-1",
     "lenn_pred": "2-1",
-    "espn_clock": "0'",
-    "espn_period": null,
-    "espn_state": "pre",
-    "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2026-12-27T15:56:05+00:00"
+    "espn_clock": "1'",
+    "espn_period": 1,
+    "espn_state": "in",
+    "espn_status": "STATUS_FIRST_HALF",
+    "espn_fetched_at": "2026-12-27T16:31:36+00:00"
   },
   {
     "home": "Crystal Palace",
@@ -31,6 +31,6 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2026-12-27T15:56:05+00:00"
+    "espn_fetched_at": "2026-12-27T16:31:36+00:00"
   }
 ]
