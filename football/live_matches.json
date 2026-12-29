@@ -10,11 +10,11 @@
     "faz_pred": "0-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "44'",
+    "espn_clock": "45'+1'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   },
   {
     "home": "Tottenham Hotspur",
@@ -27,11 +27,11 @@
     "faz_pred": "1-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "44'",
+    "espn_clock": "45'+1'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   },
   {
     "home": "Everton",
@@ -48,7 +48,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   },
   {
     "home": "Derby County",
@@ -61,11 +61,11 @@
     "faz_pred": "0-1",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "29'",
+    "espn_clock": "30'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   },
   {
     "home": "Watford",
@@ -78,11 +78,11 @@
     "faz_pred": "0-2",
     "bill_pred": "0-1",
     "lenn_pred": "0-1",
-    "espn_clock": "29'",
+    "espn_clock": "31'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   },
   {
     "home": "Bromley",
@@ -90,15 +90,15 @@
     "home_crest": "https://assets.footylogos.com/logos/bromley/bromley-logo-footylogos.svg",
     "away_crest": "https://assets.footylogos.com/logos/oxford-united/oxford-united-logo-footylogos.svg",
     "comp": "EFL League One",
-    "score": "0-0",
+    "score": "0-1",
     "kickoff": "19:45",
     "faz_pred": "0-1",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "29'",
+    "espn_clock": "31'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:14:16+00:00"
+    "espn_fetched_at": "2026-12-29T20:16:16+00:00"
   }
 ]
