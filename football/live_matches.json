@@ -10,11 +10,11 @@
     "faz_pred": "0-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "56'",
+    "espn_clock": "57'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T20:46:20+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   },
   {
     "home": "Tottenham Hotspur",
@@ -27,11 +27,11 @@
     "faz_pred": "1-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "60'",
+    "espn_clock": "61'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T20:46:20+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   },
   {
     "home": "Everton",
@@ -44,11 +44,11 @@
     "faz_pred": "0-2",
     "bill_pred": "1-3",
     "lenn_pred": "1-2",
-    "espn_clock": "30'",
+    "espn_clock": "31'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-29T20:46:20+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   },
   {
     "home": "Derby County",
@@ -65,7 +65,7 @@
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_HALFTIME",
-    "espn_fetched_at": "2026-12-29T20:46:21+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   },
   {
     "home": "Watford",
@@ -82,7 +82,7 @@
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_HALFTIME",
-    "espn_fetched_at": "2026-12-29T20:46:21+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   },
   {
     "home": "Bromley",
@@ -99,6 +99,6 @@
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_HALFTIME",
-    "espn_fetched_at": "2026-12-29T20:46:21+00:00"
+    "espn_fetched_at": "2026-12-29T20:47:21+00:00"
   }
 ]
