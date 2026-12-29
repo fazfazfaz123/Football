@@ -10,11 +10,11 @@
     "faz_pred": "0-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "77'",
+    "espn_clock": "78'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   },
   {
     "home": "Tottenham Hotspur",
@@ -27,11 +27,11 @@
     "faz_pred": "1-1",
     "bill_pred": "1-1",
     "lenn_pred": "0-1",
-    "espn_clock": "81'",
+    "espn_clock": "82'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   },
   {
     "home": "Everton",
@@ -48,7 +48,7 @@
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_HALFTIME",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   },
   {
     "home": "Derby County",
@@ -56,16 +56,16 @@
     "home_crest": "https://crests.football-data.org/342.png",
     "away_crest": "https://crests.football-data.org/356.png",
     "comp": "Championship",
-    "score": "2-0",
+    "score": "2-1",
     "kickoff": "19:45",
     "faz_pred": "0-1",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "62'",
+    "espn_clock": "63'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   },
   {
     "home": "Watford",
@@ -78,11 +78,11 @@
     "faz_pred": "0-2",
     "bill_pred": "0-1",
     "lenn_pred": "0-1",
-    "espn_clock": "63'",
+    "espn_clock": "64'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   },
   {
     "home": "Bromley",
@@ -95,10 +95,10 @@
     "faz_pred": "0-1",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "63'",
+    "espn_clock": "64'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-29T21:07:22+00:00"
+    "espn_fetched_at": "2026-12-29T21:08:22+00:00"
   }
 ]
