@@ -10,11 +10,11 @@
     "faz_pred": "1-1",
     "bill_pred": "1-2",
     "lenn_pred": "0-1",
-    "espn_clock": "76'",
+    "espn_clock": "77'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Crystal Palace",
@@ -22,16 +22,16 @@
     "home_crest": "https://crests.football-data.org/354.png",
     "away_crest": "https://crests.football-data.org/bournemouth.png",
     "comp": "Premier League",
-    "score": "0-0",
+    "score": "0-1",
     "kickoff": "19:30",
     "faz_pred": "1-1",
     "bill_pred": "1-2",
     "lenn_pred": "",
-    "espn_clock": "72'",
+    "espn_clock": "73'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Fulham",
@@ -44,11 +44,11 @@
     "faz_pred": "0-3",
     "bill_pred": "0-2",
     "lenn_pred": "0-1",
-    "espn_clock": "79'",
+    "espn_clock": "80'",
     "espn_period": 2,
     "espn_state": "in",
-    "espn_status": "STATUS_IN_PROGRESS",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_status": "STATUS_SECOND_HALF",
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Manchester United",
@@ -61,11 +61,11 @@
     "faz_pred": "2-1",
     "bill_pred": "1-0",
     "lenn_pred": "2-0",
-    "espn_clock": "77'",
+    "espn_clock": "78'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Newcastle United",
@@ -78,11 +78,11 @@
     "faz_pred": "2-0",
     "bill_pred": "2-0",
     "lenn_pred": "1-0",
-    "espn_clock": "77'",
+    "espn_clock": "78'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Aston Villa",
@@ -95,11 +95,11 @@
     "faz_pred": "1-2",
     "bill_pred": "1-1",
     "lenn_pred": "2-1",
-    "espn_clock": "45'+5'",
+    "espn_clock": "45'+6'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   },
   {
     "home": "Ipswich Town",
@@ -116,6 +116,6 @@
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_HALFTIME",
-    "espn_fetched_at": "2026-12-30T21:06:14+00:00"
+    "espn_fetched_at": "2026-12-30T21:07:14+00:00"
   }
 ]
