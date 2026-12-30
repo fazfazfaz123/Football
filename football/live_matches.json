@@ -9,7 +9,7 @@
     "kickoff": "19:30",
     "faz_pred": "0-3",
     "bill_pred": "0-2",
-    "lenn_pred": ""
+    "lenn_pred": "0-1"
   },
   {
     "home": "Coventry City",
@@ -21,7 +21,7 @@
     "kickoff": "19:30",
     "faz_pred": "1-1",
     "bill_pred": "1-2",
-    "lenn_pred": ""
+    "lenn_pred": "0-1"
   },
   {
     "home": "Newcastle United",
@@ -33,7 +33,7 @@
     "kickoff": "19:30",
     "faz_pred": "2-0",
     "bill_pred": "2-0",
-    "lenn_pred": ""
+    "lenn_pred": "1-0"
   },
   {
     "home": "Manchester United",
@@ -45,7 +45,7 @@
     "kickoff": "19:30",
     "faz_pred": "2-1",
     "bill_pred": "1-0",
-    "lenn_pred": ""
+    "lenn_pred": "2-0"
   },
   {
     "home": "Crystal Palace",
@@ -69,7 +69,7 @@
     "kickoff": "20:15",
     "faz_pred": "1-2",
     "bill_pred": "1-1",
-    "lenn_pred": ""
+    "lenn_pred": "2-1"
   },
   {
     "home": "Ipswich Town",
@@ -81,6 +81,6 @@
     "kickoff": "20:15",
     "faz_pred": "0-3",
     "bill_pred": "0-2",
-    "lenn_pred": ""
+    "lenn_pred": "1-2"
   }
 ]
