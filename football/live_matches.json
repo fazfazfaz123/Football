@@ -14,7 +14,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T12:59:31+00:00"
+    "espn_fetched_at": "2027-01-01T13:00:31+00:00"
   },
   {
     "home": "Millwall",
@@ -27,11 +27,11 @@
     "faz_pred": "0-1",
     "bill_pred": "1-1",
     "lenn_pred": "",
-    "espn_clock": "30'",
+    "espn_clock": "31'",
     "espn_period": 1,
     "espn_state": "in",
-    "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2027-01-01T12:59:31+00:00"
+    "espn_status": "STATUS_IN_PROGRESS",
+    "espn_fetched_at": "2027-01-01T13:00:36+00:00"
   },
   {
     "home": "Burnley",
@@ -48,7 +48,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T12:59:31+00:00"
+    "espn_fetched_at": "2027-01-01T13:00:36+00:00"
   },
   {
     "home": "Leyton Orient",
@@ -65,6 +65,6 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T12:59:31+00:00"
+    "espn_fetched_at": "2027-01-01T13:00:36+00:00"
   }
 ]
