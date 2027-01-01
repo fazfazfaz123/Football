@@ -1,22 +1,5 @@
 [
   {
-    "home": "Burnley",
-    "away": "Sheffield United",
-    "home_crest": "https://crests.football-data.org/328.png",
-    "away_crest": "https://crests.football-data.org/356.png",
-    "comp": "Championship",
-    "score": "\u2013",
-    "kickoff": "17:30",
-    "faz_pred": "0-1",
-    "bill_pred": "0-1",
-    "lenn_pred": "1-0",
-    "espn_clock": "0'",
-    "espn_period": null,
-    "espn_state": "pre",
-    "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T16:10:51+00:00"
-  },
-  {
     "home": "Leeds United",
     "away": "Everton",
     "home_crest": "https://crests.football-data.org/341.png",
@@ -31,7 +14,24 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T16:09:51+00:00"
+    "espn_fetched_at": "2027-01-01T16:11:51+00:00"
+  },
+  {
+    "home": "Burnley",
+    "away": "Sheffield United",
+    "home_crest": "https://crests.football-data.org/328.png",
+    "away_crest": "https://crests.football-data.org/356.png",
+    "comp": "Championship",
+    "score": "\u2013",
+    "kickoff": "17:30",
+    "faz_pred": "0-1",
+    "bill_pred": "0-1",
+    "lenn_pred": "1-0",
+    "espn_clock": "0'",
+    "espn_period": null,
+    "espn_state": "pre",
+    "espn_status": "STATUS_SCHEDULED",
+    "espn_fetched_at": "2027-01-01T16:11:51+00:00"
   },
   {
     "home": "Leyton Orient",
@@ -44,10 +44,10 @@
     "faz_pred": "1-1",
     "bill_pred": "0-1",
     "lenn_pred": "1-1",
-    "espn_clock": "51'",
+    "espn_clock": "53'",
     "espn_period": 2,
     "espn_state": "in",
     "espn_status": "STATUS_SECOND_HALF",
-    "espn_fetched_at": "2027-01-01T16:09:51+00:00"
+    "espn_fetched_at": "2027-01-01T16:11:51+00:00"
   }
 ]
