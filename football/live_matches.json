@@ -13,7 +13,7 @@
     "espn_clock": "13'",
     "espn_period": 1,
     "espn_state": "in",
-    "espn_status": "STATUS_IN_PROGRESS",
-    "espn_fetched_at": "2027-01-01T20:13:08+00:00"
+    "espn_status": "STATUS_FIRST_HALF",
+    "espn_fetched_at": "2027-01-01T20:14:08+00:00"
   }
 ]
