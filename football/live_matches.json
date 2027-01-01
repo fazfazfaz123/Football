@@ -1,22 +1,5 @@
 [
   {
-    "home": "Burnley",
-    "away": "Sheffield United",
-    "home_crest": "https://crests.football-data.org/328.png",
-    "away_crest": "https://crests.football-data.org/356.png",
-    "comp": "Championship",
-    "score": "3-2",
-    "kickoff": "17:30",
-    "faz_pred": "0-1",
-    "bill_pred": "0-1",
-    "lenn_pred": "1-0",
-    "espn_clock": "79'",
-    "espn_period": 2,
-    "espn_state": "in",
-    "espn_status": "STATUS_IN_PROGRESS",
-    "espn_fetched_at": "2027-01-01T19:06:14+00:00"
-  },
-  {
     "home": "Leeds United",
     "away": "Everton",
     "home_crest": "https://crests.football-data.org/341.png",
@@ -31,6 +14,23 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T19:05:14+00:00"
+    "espn_fetched_at": "2027-01-01T19:07:19+00:00"
+  },
+  {
+    "home": "Burnley",
+    "away": "Sheffield United",
+    "home_crest": "https://crests.football-data.org/328.png",
+    "away_crest": "https://crests.football-data.org/356.png",
+    "comp": "Championship",
+    "score": "3-2",
+    "kickoff": "17:30",
+    "faz_pred": "0-1",
+    "bill_pred": "0-1",
+    "lenn_pred": "1-0",
+    "espn_clock": "80'",
+    "espn_period": 2,
+    "espn_state": "in",
+    "espn_status": "STATUS_SECOND_HALF",
+    "espn_fetched_at": "2027-01-01T19:07:14+00:00"
   }
 ]
