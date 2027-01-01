@@ -14,7 +14,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T18:59:14+00:00"
+    "espn_fetched_at": "2027-01-01T19:00:14+00:00"
   },
   {
     "home": "Burnley",
@@ -27,10 +27,10 @@
     "faz_pred": "0-1",
     "bill_pred": "0-1",
     "lenn_pred": "1-0",
-    "espn_clock": "72'",
+    "espn_clock": "73'",
     "espn_period": 2,
     "espn_state": "in",
-    "espn_status": "STATUS_IN_PROGRESS",
-    "espn_fetched_at": "2027-01-01T18:59:14+00:00"
+    "espn_status": "STATUS_SECOND_HALF",
+    "espn_fetched_at": "2027-01-01T19:00:14+00:00"
   }
 ]
