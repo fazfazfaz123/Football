@@ -5,15 +5,15 @@
     "home_crest": "https://crests.football-data.org/341.png",
     "away_crest": "https://crests.football-data.org/62.png",
     "comp": "Premier League",
-    "score": "0-0",
+    "score": "1-0",
     "kickoff": "20:00",
     "faz_pred": "1-1",
     "bill_pred": "1-0",
     "lenn_pred": "1-0",
-    "espn_clock": "9'",
+    "espn_clock": "11'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2027-01-01T20:10:08+00:00"
+    "espn_fetched_at": "2027-01-01T20:11:08+00:00"
   }
 ]
