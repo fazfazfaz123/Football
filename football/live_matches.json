@@ -14,7 +14,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T15:22:48+00:00"
+    "espn_fetched_at": "2027-01-01T15:23:48+00:00"
   },
   {
     "home": "Burnley",
@@ -31,7 +31,7 @@
     "espn_period": null,
     "espn_state": "pre",
     "espn_status": "STATUS_SCHEDULED",
-    "espn_fetched_at": "2027-01-01T15:22:48+00:00"
+    "espn_fetched_at": "2027-01-01T15:23:48+00:00"
   },
   {
     "home": "Leyton Orient",
@@ -44,10 +44,10 @@
     "faz_pred": "1-1",
     "bill_pred": "0-1",
     "lenn_pred": "1-1",
-    "espn_clock": "22'",
+    "espn_clock": "23'",
     "espn_period": 1,
     "espn_state": "in",
     "espn_status": "STATUS_FIRST_HALF",
-    "espn_fetched_at": "2027-01-01T15:22:48+00:00"
+    "espn_fetched_at": "2027-01-01T15:23:48+00:00"
   }
 ]
